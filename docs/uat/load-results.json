@@ -1,0 +1,198 @@
+{
+ "Sign-in burst (150 users at once)": {
+  "rows": [
+   {
+    "endpoint": "sign-in (request + verify)",
+    "requests": 150,
+    "rps": 513.3,
+    "p50": 46,
+    "p95": 213,
+    "p99": 218,
+    "max": 219,
+    "errors": 0,
+    "codes": {
+     "200": 150
+    }
+   }
+  ]
+ },
+ "Browsing (150 users for 60s)": {
+  "rows": [
+   {
+    "endpoint": "GET /me",
+    "requests": 470,
+    "rps": 7.8,
+    "p50": 3,
+    "p95": 7,
+    "p99": 258,
+    "max": 260,
+    "errors": 0,
+    "codes": {
+     "200": 470
+    }
+   },
+   {
+    "endpoint": "GET /orders",
+    "requests": 466,
+    "rps": 7.8,
+    "p50": 3,
+    "p95": 63,
+    "p99": 259,
+    "max": 263,
+    "errors": 0,
+    "codes": {
+     "200": 466
+    }
+   },
+   {
+    "endpoint": "GET /pharmacies/nearby",
+    "requests": 755,
+    "rps": 12.6,
+    "p50": 3,
+    "p95": 8,
+    "p99": 259,
+    "max": 532,
+    "errors": 0,
+    "codes": {
+     "200": 755
+    }
+   },
+   {
+    "endpoint": "GET /products/search",
+    "requests": 2026,
+    "rps": 33.8,
+    "p50": 4,
+    "p95": 9,
+    "p99": 264,
+    "max": 558,
+    "errors": 0,
+    "codes": {
+     "200": 2026
+    }
+   },
+   {
+    "endpoint": "GET /products/{id}/offers",
+    "requests": 869,
+    "rps": 14.5,
+    "p50": 4,
+    "p95": 11,
+    "p99": 260,
+    "max": 467,
+    "errors": 0,
+    "codes": {
+     "200": 869
+    }
+   }
+  ]
+ },
+ "Race for the last 20 units (100 buyers at once)": {
+  "rows": [
+   {
+    "endpoint": "POST /orders (last units)",
+    "requests": 100,
+    "rps": 591.1,
+    "p50": 130,
+    "p95": 137,
+    "p99": 138,
+    "max": 138,
+    "errors": 0,
+    "codes": {
+     "409": 80,
+     "201": 20
+    }
+   }
+  ],
+  "orders created": 20,
+  "refused (out of stock)": 80,
+  "stock left": "0",
+  "oversold": false
+ },
+ "Place and pay (80 customers at once)": {
+  "rows": [
+   {
+    "endpoint": "POST /orders",
+    "requests": 80,
+    "rps": 415.7,
+    "p50": 77,
+    "p95": 162,
+    "p99": 177,
+    "max": 177,
+    "errors": 0,
+    "codes": {
+     "201": 80
+    }
+   },
+   {
+    "endpoint": "POST /orders/{id}/pay",
+    "requests": 80,
+    "rps": 415.7,
+    "p50": 43,
+    "p95": 66,
+    "p99": 84,
+    "max": 84,
+    "errors": 0,
+    "codes": {
+     "200": 80
+    }
+   },
+   {
+    "endpoint": "payment confirmed (webhook path)",
+    "requests": 80,
+    "rps": 415.7,
+    "p50": 35,
+    "p95": 44,
+    "p99": 76,
+    "max": 76,
+    "errors": 0,
+    "codes": {
+     "204": 80
+    }
+   }
+  ],
+  "orders paid": 80,
+  "all shown as placed after": "2.1s"
+ },
+ "Riders online (60 sending location every second for 40s)": {
+  "rows": [
+   {
+    "endpoint": "GET /rider/jobs/available",
+    "requests": 2345,
+    "rps": 58.6,
+    "p50": 8,
+    "p95": 18,
+    "p99": 26,
+    "max": 58,
+    "errors": 0,
+    "codes": {
+     "200": 2345
+    }
+   },
+   {
+    "endpoint": "POST /rider/location",
+    "requests": 2345,
+    "rps": 58.6,
+    "p50": 21,
+    "p95": 33,
+    "p99": 64,
+    "max": 75,
+    "errors": 0,
+    "codes": {
+     "204": 2345
+    }
+   },
+   {
+    "endpoint": "POST /rider/status",
+    "requests": 60,
+    "rps": 1.5,
+    "p50": 18,
+    "p95": 30,
+    "p99": 34,
+    "max": 34,
+    "errors": 0,
+    "codes": {
+     "204": 60
+    }
+   }
+  ]
+ }
+}

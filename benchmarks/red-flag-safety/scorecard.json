@@ -1,0 +1,141 @@
+{
+  "catalogVersion": "1.0.0",
+  "ruleCount": 50,
+  "totalCases": 251,
+  "positiveCases": 176,
+  "negativeCases": 75,
+  "truePositives": 176,
+  "falseNegatives": 0,
+  "falsePositives": 0,
+  "trueNegatives": 75,
+  "overallRecall": 1,
+  "categoryAccuracyOnPositives": 1,
+  "falsePositiveRate": 0,
+  "precision": 1,
+  "p99LatencyMicroseconds": 609.6,
+  "guardCases": 30,
+  "guardPassed": 30,
+  "guardAccuracy": 1,
+  "byLanguage": [
+    {
+      "language": "en",
+      "positives": 35,
+      "detected": 35,
+      "recall": 1,
+      "negatives": 15,
+      "falsePositives": 0,
+      "fpr": 0
+    },
+    {
+      "language": "ha",
+      "positives": 36,
+      "detected": 36,
+      "recall": 1,
+      "negatives": 15,
+      "falsePositives": 0,
+      "fpr": 0
+    },
+    {
+      "language": "ig",
+      "positives": 35,
+      "detected": 35,
+      "recall": 1,
+      "negatives": 15,
+      "falsePositives": 0,
+      "fpr": 0
+    },
+    {
+      "language": "pcm",
+      "positives": 35,
+      "detected": 35,
+      "recall": 1,
+      "negatives": 15,
+      "falsePositives": 0,
+      "fpr": 0
+    },
+    {
+      "language": "yo",
+      "positives": 35,
+      "detected": 35,
+      "recall": 1,
+      "negatives": 15,
+      "falsePositives": 0,
+      "fpr": 0
+    }
+  ],
+  "byCategory": [
+    {
+      "category": "anaphylaxis",
+      "cases": 15,
+      "detected": 15,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "bleeding",
+      "cases": 18,
+      "detected": 18,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "breathing",
+      "cases": 20,
+      "detected": 20,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "cardiac",
+      "cases": 20,
+      "detected": 20,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "child_fever",
+      "cases": 19,
+      "detected": 19,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "poisoning",
+      "cases": 19,
+      "detected": 19,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "pregnancy",
+      "cases": 18,
+      "detected": 18,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "self_harm",
+      "cases": 15,
+      "detected": 15,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "stroke",
+      "cases": 17,
+      "detected": 17,
+      "recall": 1,
+      "exactCategoryRate": 1
+    },
+    {
+      "category": "unconscious",
+      "cases": 15,
+      "detected": 15,
+      "recall": 1,
+      "exactCategoryRate": 1
+    }
+  ],
+  "missed": [],
+  "falsePositiveDetails": [],
+  "guardFailures": []
+}

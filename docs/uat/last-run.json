@@ -1,0 +1,1760 @@
+{
+ "results": [
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "OTP request accepted",
+   "pass": true,
+   "detail": "202"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "bad phone number is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "wrong code is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "correct code signs in",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "GET /me returns the new account",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "no token -> 401",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "garbage token -> 401",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "profile can be updated",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "profile update is saved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "an e-mail already used by another account is a clean 409 (was a 500)",
+   "pass": true,
+   "detail": "(409, {'type': 'https://errors.healthmarket.ng/email_in_use', 'title': 'That email address is already used by another account.', 'status': 409, 'code': 'email_in_use', 'traceId': '0HNPV1D5ROG2J:00000001'})"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "a malformed e-mail is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "a date of birth in the future is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "address can be added",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-5b20-7046-a433-63685998b210', 'label': 'Home', 'line1': 'Plot 9, Aminu Kano Cres', 'landmark': 'opposite Banex', 'area': 'Wuse 2', 'lat': 9.0805, 'lng': 7.4685, 'isDefault': True})"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "address is listed",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "invalid address (empty line, impossible coordinates) is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "health profile can be saved",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "health profile reads back",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "consent can be recorded",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "consent choices read back as the latest per purpose",
+   "pass": true,
+   "detail": "(200, [{'purpose': 'health_data_processing', 'granted': False, 'version': '1', 'at': '2026-11-10T09:23:50.764463+00:00'}, {'purpose': 'marketing', 'granted': True, 'version': '1', 'at': '2026-11-10T09:23:50.762312+00:00'}])"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "an unknown consent purpose is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "a dependant can be added",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-5b75-7eac-9138-46e49e223af6', 'fullName': 'Chidi Bello', 'relationship': 'Child', 'dateOfBirth': '2018-03-02', 'sex': 'M'})"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "and is listed",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "a dependant with an invalid sex is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "data export works (NDPA access request)",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "refresh token issues a new session",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "a used refresh token cannot be replayed",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "logout succeeds",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "1. Sign-in, session and profile",
+   "step": "refresh token is dead after logout",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "categories list",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "search finds ibuprofen near Wuse",
+   "pass": true,
+   "detail": "(200, \"[{'productId': '0190a002-0000-7000-8000-000000000002', 'name': 'Ibuprofen', 'strength': '400mg', 'packSize': '24X', 'rxR\")"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "search tolerates a typo (ibuprofn)",
+   "pass": true,
+   "detail": "(200, \"[{'productId': '0190a002-0000-7000-8000-000000000002', 'name': 'Ibuprofen', 'strength': '400mg', 'packSize': '24X', 'rxR\")"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "SQL-injection style search text is harmless",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "popular products near Wuse need no search term, are over-the-counter and capped",
+   "pass": true,
+   "detail": "(200, \"[{'productId': '0190a002-0000-7000-8000-000000000003', 'name': 'Artemether/Lumefantrine', 'strength': '80/480mg', 'packS\")"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "popular products far from every pharmacy is an empty list",
+   "pass": true,
+   "detail": "(200, '[]')"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "product detail",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "offers from nearby pharmacies",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "pharmacies nearby",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "pharmacy detail",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "2. Catalogue and pharmacies",
+   "step": "unknown product -> 404",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "order without an Idempotency-Key is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "zero quantity is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "ordering more than the stock is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "delivery address outside the service area is refused",
+   "pass": true,
+   "detail": "422"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "order is placed (pending payment)",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-5ca3-7191-9f97-884dd92f0f76', 'pharmacyId': '0190a001-0000-7000-8000-000000000001', 'pharmacyName': 'Wuse Care Pharmacy', 'status': 'pending_payment', 'fulfilment': 'delivery', 'deliveryAddress': {'line1': 'Plot 9, Aminu Kano Cres', 'landmark': 'opposite Banex', 'lat': 9.0805,"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "same Idempotency-Key returns the same order",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-5ca3-7191-9f97-884dd92f0f76', 'items': [{'qty': 2, 'productId': '0190a002-0000-7000-8000-000000000002', 'rxRequired': False, 'productName': 'Ibuprofen 400mg', 'unitPriceKobo': 120000}], 'status': 'pending_payment', 'history': [{'at': '2026-11-10T09:23:51.080823+00:00', 'note':"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "order reads back as pending_payment",
+   "pass": true,
+   "detail": "pending_payment"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "payment starts and the (fake) gateway confirms it",
+   "pass": true,
+   "detail": "(200, {'paymentId': '01a1c4c5-5cce-757e-951f-42503eb49b99', 'reference': 'HM-01a1c4c55cce757e951f42503eb49b99', 'authorizationUrl': '/api/v1/dev/payments/HM-01a1c4c55cce757e951f42503eb49b99/succeed', 'amountKobo': 323600})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "the payment return page confirms a paid order",
+   "pass": true,
+   "detail": "(200, 'b\\'<!doctype html>\\\\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewp')"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "the return page for an unknown payment is a clean 404",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a script in the reference is refused and not echoed",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "retrying the same payment key does not double charge",
+   "pass": true,
+   "detail": "(200, {'paymentId': '01a1c4c5-5cce-757e-951f-42503eb49b99', 'reference': 'HM-01a1c4c55cce757e951f42503eb49b99', 'amountKobo': 323600, 'authorizationUrl': '/api/v1/dev/payments/HM-01a1c4c55cce757e951f42503eb49b99/succeed'})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "order becomes 'placed' after payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "pharmacy sees the new order",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a customer cannot read the pharmacy order board",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "another customer cannot read this order",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "another customer cannot cancel this order",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "pharmacist: accept",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "pharmacist: ready",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "repeating a finished step is refused (409)",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "admin registers a rider",
+   "pass": true,
+   "detail": "(201, {'userId': '01a1c4c5-6521-714d-b897-a5481a91ac4c'})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider goes online",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "the delivery job is offered to the rider",
+   "pass": true,
+   "detail": "{'id': '01a1c4c5-6bc7-7e64-91a2-4da99f3956be', 'orderId': '01a1c4c5-5ca3-7191-9f97-884dd92f0f76', 'pickupLat': 9.0781, 'pickupLng': 7.4712, 'dropoffLat': 9.0805, 'dropoffLng': 7.4685, 'feeKobo': 80000, 'pickupKm': 0, 'tripKm': 0.4, 'coldChain': False, 'pharmacyName': 'Wuse Care Pharmacy'}"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider is shown the fee they will earn",
+   "pass": true,
+   "detail": "80000"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider accepts",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a non-rider cannot accept jobs",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider picks up",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider shares position",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "customer can follow the delivery",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a wrong hand-over code does not complete the delivery",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "the right code completes the delivery",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "order is delivered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "customer confirms receipt",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "customer rates the order",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a 9-star rating is rejected",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "rider earnings show the delivery",
+   "pass": true,
+   "detail": "{'balanceKobo': 80000, 'earnedKobo': 80000, 'paidKobo': 0, 'rangeEarnedKobo': 80000, 'rangeDeliveries': 1, 'entries': [{'id': '01a1c4c5-6d84-7ce4-bf1a-672cdee1ab28', 'at': '2026-11-10T09:23:55.393029+00:00', 'kind': 'delivery', 'amountKobo': 80000, 'orderId': '01a1c4c5-5ca3-7191-9f97-884dd92f0f76'}]"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "finance sees the rider's balance",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "a rider cannot pay themselves",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "payout without a payout account is refused",
+   "pass": true,
+   "detail": "(422, {'type': 'https://errors.healthmarket.ng/no_payout_account', 'title': 'Save a Paystack recipient code (RCP_\u2026) for this rider before paying them.', 'status': 422, 'code': 'no_payout_account', 'traceId': '0HNPV1D5ROG5A:00000001'})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "paying more than is owed is refused",
+   "pass": true,
+   "detail": "(422, {'type': 'https://errors.healthmarket.ng/exceeds_balance', 'title': 'The rider is owed 800.00 naira, which is less than this payout.', 'status': 422, 'code': 'exceeds_balance', 'traceId': '0HNPV1D5ROG5B:00000001'})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "finance pays the rider in full",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-75d1-75ce-a189-a8f1698ea7ee', 'amountKobo': 80000, 'balanceKobo': 0, 'status': 'paid', 'failure': None, 'providerReference': 'TRF_UAT-17629-3'})"
+  },
+  {
+   "area": "3. Delivery order: place, pay, pharmacy, rider, hand-over, pay-out",
+   "step": "nothing left to pay -> 409",
+   "pass": true,
+   "detail": "(409, {'type': 'https://errors.healthmarket.ng/nothing_owed', 'title': 'This rider is not owed anything.', 'status': 409, 'code': 'nothing_owed', 'traceId': '0HNPV1D5ROG5D:00000001'})"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "an unpaid order can be cancelled",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "a paid, not-yet-accepted order can be cancelled",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "a refund is created for it",
+   "pass": true,
+   "detail": "[{'id': '01a1bfda-090a-7767-b72b-af7a02b90495', 'payableKind': 'order', 'payableId': '01a1bfda-0032-735f-b23b-328f882657ee', 'amountKobo': 201800, 'status': 'processing', 'reason': 'Order cancelled', 'lastError': None, 'createdAt': '2026-11-09T10:28:19.849291+00:00'}, {'id': '01a1bfda-28aa-7a0e-a4f6"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "order shows cancelled",
+   "pass": true,
+   "detail": "cancelled"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "a second job is offered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "failing far from the address is refused (300 m rule)",
+   "pass": true,
+   "detail": "422"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "rider reports a failed delivery at the door",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "order shows delivery_failed to the customer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "customer cancels after a failed delivery",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "4. Cancellation, refund and failed delivery",
+   "step": "order is cancelled with a full refund",
+   "pass": true,
+   "detail": "cancelled"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "patient uploads a prescription",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-961f-7546-834d-ef347edded25', 'status': 'uploaded'})"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "a non-image/PDF upload is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "another customer cannot download the prescription file",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "the owner can download it",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "it appears in the pharmacist's queue",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "a customer cannot review prescriptions",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "pharmacist starts review",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "pharmacist approves with items",
+   "pass": true,
+   "detail": "(204, b'')"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "patient sees the prescription approved",
+   "pass": true,
+   "detail": "approved"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "a prescription-only medicine cannot be ordered without a prescription",
+   "pass": true,
+   "detail": "(422, {'type': 'https://errors.healthmarket.ng/prescription_required', 'title': 'This order contains prescription-only medicine. Attach an approved prescription.', 'status': 422, 'code': 'prescription_required', 'traceId': '0HNPV1D5ROG6V:00000001'})"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "...and another customer cannot borrow someone's prescription",
+   "pass": true,
+   "detail": "(422, {'type': 'https://errors.healthmarket.ng/prescription_required', 'title': 'This order contains prescription-only medicine. Attach an approved prescription.', 'status': 422, 'code': 'prescription_required', 'traceId': '0HNPV1D5ROG72:00000001'})"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "with the approved prescription attached the same order is accepted",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-9686-7f4a-99d8-5b6150c31935', 'pharmacyId': '0190a001-0000-7000-8000-000000000001', 'pharmacyName': 'Wuse Care Pharmacy', 'status': 'pending_payment', 'fulfilment': 'delivery', 'deliveryAddress': {'line1': 'Plot 9, Aminu Kano Cres', 'landmark': None, 'lat': 9.0805, 'lng': 7.46"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "pharmacist can reject with a reason",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "5. Prescriptions: upload, pharmacist review, prescription-only rule",
+   "step": "patient sees the rejection reason",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor sees their profile",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "patient browses doctors",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "the doctor has bookable slots",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "patient books a chat consult",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-96b3-7f47-9fe7-ce5787639735', 'status': 'pending_payment', 'feeKobo': 800000, 'expiresAt': '2026-11-10T09:39:05.939621+00:00'})"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "the same slot cannot be booked twice",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "consult payment completes",
+   "pass": true,
+   "detail": "(200, {'paymentId': '01a1c4c5-96c4-7f2d-b247-04b1bd993848', 'reference': 'HM-01a1c4c596c47f2db24704b1bd993848', 'authorizationUrl': '/api/v1/dev/payments/HM-01a1c4c596c47f2db24704b1bd993848/succeed', 'amountKobo': 800000})"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "consult is confirmed",
+   "pass": true,
+   "detail": "confirmed"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "starting a day early is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "a customer cannot start someone's consult",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor starts the consult",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "patient sends a message",
+   "pass": true,
+   "detail": "201"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor replies",
+   "pass": true,
+   "detail": "201"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "both messages are in the thread",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "an outsider cannot read the chat",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "video on a chat consult is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor issues an e-prescription",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-9f2e-7b7d-9290-451210be0fb2'})"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor completes with notes",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "consult shows completed",
+   "pass": true,
+   "detail": "completed"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "doctor cancels a consult",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "patient is told it is cancelled and refunded",
+   "pass": true,
+   "detail": "{'id': '01a1c4c5-9f3f-7f22-8e2d-8dc093c48cea', 'doctorId': '01a1bfcc-da21-7df4-8747-a734429ff31e', 'doctorName': 'Dr. Dev One', 'specialty': 'General Practice', 'startsAt': '2026-11-11T07:30:00+00:00', 'endsAt': '2026-11-11T08:00:00+00:00', 'mode': 'chat', 'status': 'cancelled', 'feeKobo': 800000, '"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "the patient is shown the refund before cancelling",
+   "pass": true,
+   "detail": "(200, {'refundKobo': 800000, 'full': True, 'paid': True, 'feeKobo': 800000})"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "someone else cannot preview it",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "6. Doctor consult: book, pay, chat, prescribe, cancel",
+   "step": "the refund paid is what was shown",
+   "pass": true,
+   "detail": "(200, {'refundKobo': 800000})"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "lab staff see their lab",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "patient browses lab tests",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "patient books a home collection",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-af72-731b-a32c-a7179e210bb5', 'status': 'pending_payment', 'totalKobo': 950000, 'expiresAt': '2026-11-10T09:54:12.271865+00:00'})"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "booking in the past is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "lab payment completes",
+   "pass": true,
+   "detail": "(200, {'paymentId': '01a1c4c5-af7e-72bb-9661-a843b0660903', 'reference': 'HM-01a1c4c5af7e72bb9661a843b0660903', 'authorizationUrl': '/api/v1/dev/payments/HM-01a1c4c5af7e72bb9661a843b0660903/succeed', 'amountKobo': 950000})"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "booking is confirmed",
+   "pass": true,
+   "detail": "confirmed"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "lab sees the booking on that day",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "a customer cannot read the lab's bookings",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "lab assigns a collector",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "processing before collection is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "sample collected",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "sample in processing",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "lab uploads the result",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c5-b799-7560-996d-28b53c72d456'})"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "patient sees the result",
+   "pass": true,
+   "detail": "(200, [{'id': '01a1c4c5-b799-7560-996d-28b53c72d456', 'contentType': 'application/pdf', 'releasedAt': '2026-11-10T09:24:14.360938+00:00'}])"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "patient downloads the result file",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "another customer cannot download it",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "7. Lab booking, sample, result",
+   "step": "another customer cannot read the booking",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "today's metrics",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "order search by reference",
+   "pass": true,
+   "detail": "(200, [{'id': '01a1c4c5-5ca3-7191-9f97-884dd92f0f76', 'reference': '#2F0F76', 'status': 'completed', 'fulfilment': 'delivery', 'totalKobo': 323600, 'createdAt': '2026-11-10T09:23:51.080823+00:00', 'pharmacyName': 'Wuse Care Pharmacy', 'customerName': None, 'customerPhone': '+2348036290004'}])"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "order search rejects a query that is neither a reference nor a phone",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "user search",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "pharmacy applications list",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "doctor applications list",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "lab applications list",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "rider list",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "dispute queue",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "refund queue",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "failed webhooks",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "failed events",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "reconciliation runs for today",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "reconciliation finds no discrepancy in this run's payments",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "vendor statement",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "the platform admin sees which payment provider is on",
+   "pass": true,
+   "detail": "(200, {'active': 'fake', 'activeLabel': 'Test gateway (no real money)', 'configured': [{'name': 'fake', 'label': 'Test gateway (no real money)'}], 'canSwitch': False, 'changedAt': None, 'openCheckouts': 0, 'refundsInProgress': 41, 'vendorsToRelink': 0, 'providers': [{'name': 'paystack', 'label': 'Pa"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a server that has only one provider refuses a switch",
+   "pass": true,
+   "detail": "(400, {'type': 'https://errors.healthmarket.ng/provider_not_set_up', 'title': \"Flutterwave is not set up on this server. Its keys have to be added to the server's settings first.\", 'status': 400, 'code': 'provider_not_set_up', 'traceId': '0HNPV1D5ROGA5:00000001'})"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a switch needs explicit confirmation",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a customer cannot see or change the provider",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "or re-link vendors",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a provider that is not set up answers its webhook with 404",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a key that is not a Paystack secret key is refused before anything is sent",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "key cards are available on a development server too (test keys are entered like live ones)",
+   "pass": true,
+   "detail": "(200, {'active': 'fake', 'activeLabel': 'Test gateway (no real money)', 'configured': [{'name': 'fake', 'label': 'Test gateway (no real money)'}], 'canSwitch': False, 'changedAt': None, 'openCheckouts': 0, 'refundsInProgress': 41, 'vendorsToRelink': 0, 'providers': [{'name': 'paystack', 'label': 'Pa"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a customer cannot save payment keys",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "or remove them",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "the platform admin sees the outside services and whether each is set up",
+   "pass": true,
+   "detail": "(200, [{'id': 'termii', 'label': 'Text messages (Termii)', 'description': 'Sends sign-in codes and order, consult and application messages. Without it, texts are only written to the server log (development).', 'configured': False, 'changedAt': None, 'fields': [{'name': 'apiKey', 'label': 'API key', "
+  },
+  {
+   "area": "8. Admin console",
+   "step": "no secret is ever returned",
+   "pass": true,
+   "detail": "[{'id': 'termii', 'label': 'Text messages (Termii)', 'description': 'Sends sign-in codes and order, consult and application messages. Without it, texts are only written to the server log (development).', 'configured': False, 'changedAt': None, 'fields': [{'name': 'apiKey', 'label': 'API key', 'secre"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a customer cannot see them",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "or change them",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "an incomplete set of Termii settings is refused before anything is sent",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a key that is not an Anthropic key is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a video service that does not exist is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a relay address that is not a relay address is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a relay without its shared secret is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a customer cannot choose the video service",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "the admin turns on built-in video, and is told plainly it has no relay yet",
+   "pass": true,
+   "detail": "(200, {'state': {'id': 'video', 'label': 'Video consults', 'description': \"Where video calls run. Built-in is Kora's own call inside the app: direct between patient and doctor, encrypted, and made for weak networks (it lowers the picture, then keeps the sound, as the connection drops). Daily opens D"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "patients can now book video consults",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "an unknown service is a 404",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a new pharmacy can apply",
+   "pass": true,
+   "detail": "(201, '01a1c4c5-b85a-7ec1-bfc3-0a4dbc93f13a')"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "the applicant cannot approve themselves",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "admin approves the pharmacy",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "admin suspends it again",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "admin suspends a user",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a suspended user cannot refresh their session",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "a suspended user cannot sign in again",
+   "pass": true,
+   "detail": "(409, 400)"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "the suspension is in the audit log",
+   "pass": true,
+   "detail": "(200, [{'at': '2026-11-10T09:24:14.580402+00:00', 'actorId': '0190a000-0000-7000-8000-000000000001', 'action': 'user.suspend', 'entity': 'user', 'entityId': '01a1c4c5-b86f-77dc-ba23-992372176a0d'}])"
+  },
+  {
+   "area": "8. Admin console",
+   "step": "admin reactivates the user",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /admin/metrics/today",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /admin/users",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /admin/rider-pay",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /rider/jobs/available",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /partner/labs/0190a003-0000-7000-8000-000000000001/tests",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from GET /admin/audit",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "customer is blocked from POST /admin/riders",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "pharmacist is blocked from /admin/metrics/today",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "pharmacist is blocked from /admin/rider-pay",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "pharmacist is blocked from /rider/jobs/available",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "lab staff cannot read the pharmacy's orders",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "pharmacist cannot read the lab's bookings",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "a doctor cannot read another doctor's consults",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "a customer cannot grant themselves admin",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "a malformed id is a clean 404, not a 500",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "oversized or script input is rejected or stored inertly",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "the assistant escalates a possible emergency",
+   "pass": true,
+   "detail": "(200, \"{'messageId': 22, 'kind': 'emergency', 'text': 'Chest pain can be a heart attack. Stop, sit down and call 112 or go to the nearest emergency room now.', 'citati\")"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "verifying an unknown challenge fails",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "9. Access control and abuse",
+   "step": "OTP requests are rate limited (429 once the per-minute limit is passed)",
+   "pass": true,
+   "detail": "[202, 409, 429]"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a brand-new patient is not yet onboarded",
+   "pass": true,
+   "detail": "{'id': '01a1c4c6-5548-74be-8679-95a0ce5dd3c1', 'phone': '+2348036290032', 'email': None, 'fullName': None, 'dateOfBirth': None, 'sex': None, 'roles': ['customer'], 'onboarded': False}"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "finishing (or skipping) the welcome is recorded",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "asking again changes nothing",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the patient is onboarded from then on",
+   "pass": true,
+   "detail": "{'id': '01a1c4c6-5548-74be-8679-95a0ce5dd3c1', 'phone': '+2348036290032', 'email': None, 'fullName': None, 'dateOfBirth': None, 'sex': None, 'roles': ['customer'], 'onboarded': True}"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "accounts operations created never see the patient welcome",
+   "pass": true,
+   "detail": "{'id': '0190a000-0000-7000-8000-000000000001', 'phone': '+2348000000001', 'email': None, 'fullName': 'Dev Admin', 'dateOfBirth': None, 'sex': None, 'roles': ['admin'], 'onboarded': True}"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "notification settings start at push on, texts for everything that matters",
+   "pass": true,
+   "detail": "(200, {'push': True, 'sms': 'all'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the patient changes them",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and the choice is kept",
+   "pass": true,
+   "detail": "{'push': False, 'sms': 'important'}"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a made-up choice is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "signed-out requests are refused",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a pharmacy applies",
+   "pass": true,
+   "detail": "(201, '01a1c4c6-5574-74a4-b4ce-897366690dcf')"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant is told which documents are asked for",
+   "pass": true,
+   "detail": "(200, {'kinds': ['cac_certificate', 'pcn_premises_licence', 'superintendent_licence'], 'required': ['cac_certificate', 'pcn_premises_licence'], 'items': [], 'review': None})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "they send the PCN premises licence",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c6-5589-7f35-aa3a-0153b1dccb1a', 'ownerKind': 'pharmacy', 'ownerId': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'kind': 'pcn_premises_licence', 'fileName': 'pcn.pdf', 'contentType': 'application/pdf', 'sizeBytes': 69, 'uploadedAt': '2026-11-10T09:24:54.793735+00:00'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and the CAC certificate as a photo",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c6-5590-7d8b-beb0-8ed8ef3208c2', 'ownerKind': 'pharmacy', 'ownerId': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'kind': 'cac_certificate', 'fileName': 'cac.png', 'contentType': 'image/png', 'sizeBytes': 67, 'uploadedAt': '2026-11-10T09:24:54.800678+00:00'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a file that is not a PDF or photo is refused whatever its name says",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a kind that is not a pharmacy's is refused",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant sees both documents",
+   "pass": true,
+   "detail": "(200, {'kinds': ['cac_certificate', 'pcn_premises_licence', 'superintendent_licence'], 'required': ['cac_certificate', 'pcn_premises_licence'], 'items': [{'id': '01a1c4c6-5590-7d8b-beb0-8ed8ef3208c2', 'ownerKind': 'pharmacy', 'ownerId': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'kind': 'cac_certificat"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "another person cannot list the documents",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "or open one",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "signed-out requests are refused",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the reviewer sees what was sent",
+   "pass": true,
+   "detail": "(200, {'kinds': ['cac_certificate', 'pcn_premises_licence', 'superintendent_licence'], 'required': ['cac_certificate', 'pcn_premises_licence'], 'items': [{'id': '01a1c4c6-5590-7d8b-beb0-8ed8ef3208c2', 'ownerKind': 'pharmacy', 'ownerId': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'kind': 'cac_certificat"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "opening a document is audited",
+   "pass": true,
+   "detail": "(200, '10', '11')"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant cannot use the reviewer's route",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant removes a document they sent",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "sending an application back needs a reason",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the reviewer sends the application back with a reason",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant sees the reason and which document",
+   "pass": true,
+   "detail": "(200, {'kinds': ['cac_certificate', 'pcn_premises_licence', 'superintendent_licence'], 'required': ['cac_certificate', 'pcn_premises_licence'], 'items': [{'id': '01a1c4c6-5589-7f35-aa3a-0153b1dccb1a', 'ownerKind': 'pharmacy', 'ownerId': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'kind': 'pcn_premises_l"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the pharmacy shows as needing changes",
+   "pass": true,
+   "detail": "(200, [{'id': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'name': 'Onboard Care 17629', 'area': 'Kubwa', 'status': 'needs_changes', 'isOpen24h': False, 'isApplicant': True, 'roles': []}])"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner can open their application details",
+   "pass": true,
+   "detail": "(200, {'name': 'Onboard Care 17629', 'cacNumber': 'RC1762901', 'pcnPremisesLicence': 'PCN-ON-17629', 'superintendentName': 'Pharm. Ada Obi', 'superintendentPcnNo': 'PCN-AO-17629', 'phone': '+2348036290033', 'addressLine': 'Plot 3, Kubwa', 'area': 'Kubwa', 'lat': 9.15, 'lng': 7.33, 'isOpen24h': False"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and correct them",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a stranger cannot resubmit it",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner sends it for review again",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "details can still be edited while it waits",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the reviewer turns it down with a reason",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a turned-down application cannot be resubmitted",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "or edited",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "reopening needs a note",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the applicant cannot reopen their own application",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the reviewer reopens a turned-down application",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner sees it as needing changes again",
+   "pass": true,
+   "detail": "[{'id': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'name': 'Onboard Care 17629', 'area': 'Kubwa', 'status': 'needs_changes', 'isOpen24h': False, 'isApplicant': True, 'roles': []}]"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "only a turned-down application can be reopened",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a new pharmacy has no payout account",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a stranger cannot see it",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner can list banks",
+   "pass": true,
+   "detail": "(200, [{'code': '011', 'name': 'First Bank of Nigeria'}, {'code': '033', 'name': 'United Bank for Africa'}, {'code': '044', 'name': 'Access Bank'}, {'code': '057', 'name': 'Zenith Bank'}, {'code': '058', 'name': 'Guaranty Trust Bank'}])"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "an account the bank cannot find is refused",
+   "pass": true,
+   "detail": "(400, {'type': 'https://errors.healthmarket.ng/account_not_found', 'title': 'That account could not be found. Check the number and the bank.', 'status': 400, 'code': 'account_not_found', 'traceId': '0HNPV1D5ROGHM:00000001'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the bank names the account owner",
+   "pass": true,
+   "detail": "(200, {'accountName': 'TEST ACCOUNT 6789', 'nameMatches': False})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "saving under a different name than the bank gave is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner saves the confirmed account",
+   "pass": true,
+   "detail": "(200, {'bankName': 'First Bank of Nigeria', 'accountLast4': '6789', 'accountName': 'TEST ACCOUNT 6789', 'nameMatches': False, 'settling': False, 'verifiedAt': '2026-11-10T09:24:55.04105+00:00'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a name that does not match is held: payments do not settle to it yet",
+   "pass": true,
+   "detail": "('', {'bankName': 'First Bank of Nigeria', 'accountLast4': '6789', 'accountName': 'TEST ACCOUNT 6789', 'nameMatches': False, 'settling': False, 'verifiedAt': '2026-11-10T09:24:55.04105+00:00'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "operations see the account and that it needs a name check",
+   "pass": true,
+   "detail": "{'id': '01a1c4c6-5574-74a4-b4ce-897366690dcf', 'name': 'Onboard Care 17629', 'status': 'needs_changes', 'pcnPremisesLicence': 'PCN-ON-17629', 'superintendentPcnNo': 'PCN-AO-17629', 'area': 'Kubwa', 'createdAt': '2026-11-10T09:24:54.77177+00:00', 'cacNumber': 'RC1762901', 'superintendentName': 'Pharm"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner cannot accept their own account name",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "operations accepts the name",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "payments now settle to the subaccount created from the account",
+   "pass": true,
+   "detail": "ACCT_fake01167891"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the owner removes the account",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and payments go back to Kora",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a doctor applies",
+   "pass": true,
+   "detail": "(201, {'id': '01a1c4c6-56e8-79f6-98f2-6e66bc6eedda', 'status': 'pending'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and sends their MDCN licence",
+   "pass": true,
+   "detail": "201"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a rider sends their id document",
+   "pass": true,
+   "detail": "201"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a rider sends their drivers licence",
+   "pass": true,
+   "detail": "201"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the rider sees both",
+   "pass": true,
+   "detail": "(200, {'kinds': ['id_document', 'drivers_licence', 'vehicle_papers'], 'required': ['id_document', 'drivers_licence'], 'items': [{'id': '01a1c4c6-56fd-7391-83b3-bba226415968', 'ownerKind': 'rider', 'ownerId': '01a1c4c6-56f1-72cb-8df2-4e090bde0608', 'kind': 'drivers_licence', 'fileName': 'drivers_lice"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a person who is not a registered rider has none",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a rider with no bank account has none on file",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the rider can list banks",
+   "pass": true,
+   "detail": "(200, [{'code': '011', 'name': 'First Bank of Nigeria'}, {'code': '033', 'name': 'United Bank for Africa'}, {'code': '044', 'name': 'Access Bank'}, {'code': '057', 'name': 'Zenith Bank'}, {'code': '058', 'name': 'Guaranty Trust Bank'}])"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "an account the bank cannot find is refused",
+   "pass": true,
+   "detail": "(400, {'type': 'https://errors.healthmarket.ng/account_not_found', 'title': 'That account could not be found. Check the number and the bank.', 'status': 400, 'code': 'account_not_found', 'traceId': '0HNPV1D5ROGIB:00000001'})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the bank names the account owner",
+   "pass": true,
+   "detail": "(200, {'accountName': 'TEST ACCOUNT 6789', 'nameMatches': False})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "saving with a different name than the bank gave is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the rider saves the confirmed account",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "only the last four digits come back",
+   "pass": true,
+   "detail": "(200, {'bankName': 'First Bank of Nigeria', 'accountLast4': '6789', 'accountName': 'TEST ACCOUNT 6789', 'nameMatches': False, 'verifiedAt': '2026-11-10T09:24:55.192062+00:00', 'usable': True})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "a person who is not a rider cannot use it",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the rider removes it",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "an account named nothing like the rider is flagged",
+   "pass": true,
+   "detail": "(200, {'bankName': 'First Bank of Nigeria', 'accountLast4': '4522', 'accountName': 'TEST ACCOUNT 4522', 'nameMatches': False, 'verifiedAt': '2026-11-10T09:24:55.2119+00:00', 'usable': True})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "operations accepts the name",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "and the flag is gone",
+   "pass": true,
+   "detail": "(200, {'bankName': 'First Bank of Nigeria', 'accountLast4': '4522', 'accountName': 'TEST ACCOUNT 4522', 'nameMatches': True, 'verifiedAt': '2026-11-10T09:24:55.2119+00:00', 'usable': True})"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "accepting twice is refused",
+   "pass": true,
+   "detail": "409"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "operations suspends the rider",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "10. Onboarding: the patient welcome and applicants' documents",
+   "step": "the rider's existing session stops working at once",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "11. Account deletion (NDPA erasure)",
+   "step": "deletion needs explicit confirmation",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "area": "11. Account deletion (NDPA erasure)",
+   "step": "account can be deleted",
+   "pass": true,
+   "detail": "204"
+  },
+  {
+   "area": "11. Account deletion (NDPA erasure)",
+   "step": "the deleted account cannot refresh its session",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "area": "11. Account deletion (NDPA erasure)",
+   "step": "signing in with the number again creates a fresh, empty account",
+   "pass": true,
+   "detail": "(200, \"{'accessToken': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJoZWFsdGhtYXJrZX\")"
+  },
+  {
+   "area": "11. Account deletion (NDPA erasure)",
+   "step": "the new account holds none of the old profile",
+   "pass": true,
+   "detail": "{'id': '01a1c4c6-576a-794e-aec4-59bde13e0642', 'phone': '+2348036290037', 'email': None, 'fullName': None, 'dateOfBirth': None, 'sex': None, 'roles': ['customer'], 'onboarded': False}"
+  }
+ ],
+ "observations": [
+  "Reconciliation lists payments from earlier runs as 'missing_at_gateway' after the API restarts: the fake gateway keeps its payments in memory. Not a product issue.",
+  "An access token issued before a suspension or an account deletion keeps working until it expires (15 minutes). Sign-in and refresh are blocked at once."
+ ]
+}

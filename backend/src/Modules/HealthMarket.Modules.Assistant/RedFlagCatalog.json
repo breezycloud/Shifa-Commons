@@ -1,0 +1,414 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "cardiac_en_01",
+      "category": "cardiac",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(crushing\\s+)?chest\\s+(pain|tightness|tight|pressure)|heart\\s+attack|pain\\s+(in|down)\\s+my\\s+(left\\s+)?arm\\b",
+      "advice": "Chest pain can be a heart attack. Stop, sit down and call your local emergency number or go to the nearest emergency room now."
+    },
+    {
+      "id": "cardiac_pcm_01",
+      "category": "cardiac",
+      "language": "pcm",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(my\\s+chest\\s+dey\\s+pain|chest\\s+dey\\s+tight\\s+me|heart\\s+dey\\s+pain\\s+me\\s+bad)\\b",
+      "advice": "Chest pain fit be serious heart emergency. Sidon, no stress yourself, call emergency line or go hospital sharp-sharp."
+    },
+    {
+      "id": "cardiac_ha_01",
+      "category": "cardiac",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(ciwon\\s+kirji(\\s+mai\\s+tsanani)?|kirji\\s+(na|yana)\\s+ciwo|kirji\\s+ya\\s+matse|zuciya\\s+(ta|tana)\\s+ciwo)\\b",
+      "advice": "Ciwon kirji mai tsanani na iya zama matsalar zuciya ta gaggawa. Zauna ka huta, kira lambar gaggawa ko je asibiti mafi kusa nan take."
+    },
+    {
+      "id": "cardiac_yo_01",
+      "category": "cardiac",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(aya\\s+mi\\s+n\\s+ro|irora\\s+aya|aya\\s+n\\s+dun\\s+mi|okan\\s+mi\\s+n\\s+ro)\\b",
+      "advice": "Irora aya le je pajawiri okan. Joko jeje ki o pe nomba pajawiri tabi lo si ile-iwosan ti o sunmo ju bayi."
+    },
+    {
+      "id": "cardiac_ig_01",
+      "category": "cardiac",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(obi\\s+na[- ]?egbu\\s+m\\s+mgbu|mgbu\\s+n'?obi|obi\\s+na[- ]?afutam\\s+ufu|obi\\s+na[- ]?akpo\\s+m)\\b",
+      "advice": "Mgbu n'obi nwere ike ibu ihe mberede obi. Kwusi ihe i na-eme, kpoo nomba mberede ma o bu gaa ulo ogwu ozugbo."
+    },
+
+    {
+      "id": "stroke_en_01",
+      "category": "stroke",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\bface\\s+(is\\s+)?(drooping|droop)|can'?t\\s+(move|feel)\\s+(my\\s+|one\\s+)?(arm|leg|side)|slurred\\s+speech|sudden(ly)?\\s+(can'?t|cannot)\\s+(talk|speak|see)|\\bstroke\\b",
+      "advice": "These can be signs of a stroke. Note the time symptoms started and get to an emergency room immediately."
+    },
+    {
+      "id": "stroke_pcm_01",
+      "category": "stroke",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(face\\s+(don\\s+)?bend|mouth\\s+(don\\s+)?twist|no\\s+fit\\s+(move|lift)\\s+(one\\s+side|hand|leg)|mouth\\s+heavy\\s+no\\s+fit\\s+talk)\\b",
+      "advice": "Dis fit be stroke signs. Mark di time wey e start and carry am go emergency hospital immediately."
+    },
+    {
+      "id": "stroke_ha_01",
+      "category": "stroke",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(shanyewar\\s+jiki|fuska\\s+ta\\s+karkace|baki\\s+ya\\s+karkace|hannu\\s+ko\\s+kafa\\s+ba\\s+(ya|ta)\\s+motsi|kasa\\s+magana\\s+kwatsam)\\b",
+      "advice": "Wadannan alamomi na iya zama shanyewar jiki (stroke). Rubuta lokacin da ya fara ka garzaya asibiti nan take."
+    },
+    {
+      "id": "stroke_yo_01",
+      "category": "stroke",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(oju\\s+(re|mi)\\s+ti\\s+wo|enu\\s+(re|mi)\\s+wo|ko\\s+le\\s+soro\\s+lojiji|apa\\s+ati\\s+ese\\s+ko\\s+gbe|arun\\s+ropa\\s+ese)\\b",
+      "advice": "Eyi le je ami aisan roparose (stroke). Kọ akoko ti o bere sile ki o si lo si ile-iwosan pajawiri lẹsẹkẹsẹ."
+    },
+    {
+      "id": "stroke_ig_01",
+      "category": "stroke",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(ihu\\s+gbagoro\\s+agbago|onu\\s+gbagoro|apughi\\s+ikwu\\s+okwu|aka\\s+ma\\s+obu\\s+ukwu\\s+nwuru\\s+anwu|oria\\s+stroke)\\b",
+      "advice": "Ndị a nwere ike ibu ihe ngosi stroke. Cheta oge o bidoro ma gaa ulo ogwu mberede ozugbo."
+    },
+
+    {
+      "id": "breathing_en_01",
+      "category": "breathing",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(can'?t|cannot|struggling\\s+to|hard\\s+to)\\s+breathe|choking|lips\\s+(are\\s+)?(blue|turning\\s+blue)|gasping\\s+for\\s+air\\b",
+      "advice": "Severe difficulty breathing is an emergency. Call your local emergency number or go to the nearest emergency room now."
+    },
+    {
+      "id": "breathing_pcm_01",
+      "category": "breathing",
+      "language": "pcm",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(i\\s+no\\s+fit\\s+breathe|breath\\s+dey\\s+seize|air\\s+no\\s+dey\\s+enter|chok(e|ing)\\s+bad)\\b",
+      "advice": "If person no fit breathe well, na emergency. Call emergency line or rush go nearest hospital now."
+    },
+    {
+      "id": "breathing_ha_01",
+      "category": "breathing",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(ba\\s+(ya|ta|na)\\s+iya\\s+numfashi|kasa\\s+numfashi|numfashi\\s+ya\\s+dauke|wahalar\\s+numfashi|makogwaro\\s+ya\\s+toshe)\\b",
+      "advice": "Matsananciyar wahalar numfashi gaggawa ce. Kira lambar gaggawa ko garzaya asibiti mafi kusa nan take."
+    },
+    {
+      "id": "breathing_yo_01",
+      "category": "breathing",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(mi\\s+o\\s+le\\s+mi|ko\\s+le\\s+mi(\\s+daadaa)?|emi\\s+n\\s+ge|emi\\s+fe\\s+da|ohun\\s+fun\\s+mi\\s+lorun)\\b",
+      "advice": "Inira lati mi je pajawiri nla. Pe nomba pajawiri tabi sare lo si ile-iwosan ti o sunmo ju bayii."
+    },
+    {
+      "id": "breathing_ig_01",
+      "category": "breathing",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(enweghi\\s+ike\\s+iku\\s+ume|ume\\s+na[- ]?aku\\s+m|apughi\\s+iku\\s+ume|ikuku\\s+adighi\\s+abata)\\b",
+      "advice": "Nsogbu iku ume siri ike bu ihe mberede. Kpoo nomba mberede ma o bu gaa ulo ogwu ozugbo."
+    },
+
+    {
+      "id": "self_harm_en_01",
+      "category": "self_harm",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(kill\\s+myself|end\\s+(my\\s+life|it\\s+all)|suicid\\w*|want\\s+to\\s+die|self[- ]?harm|hurt\\s+myself)\\b",
+      "advice": "You matter and help is available right now. Please call your emergency line or go to the nearest hospital, and tell someone near you how you feel."
+    },
+    {
+      "id": "self_harm_pcm_01",
+      "category": "self_harm",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(i\\s+wan\\s+kill\\s+myself|i\\s+wan\\s+die|make\\s+i\\s+just\\s+die|harm\\s+myself)\\b",
+      "advice": "Your life important well-well and help dey now. Abeg call emergency line or go hospital near you, and talk to person wey dey near you."
+    },
+    {
+      "id": "self_harm_ha_01",
+      "category": "self_harm",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(kashe\\s+kaina|ina\\s+son\\s+(in|na)\\s+mutu|na\\s+gaji\\s+da\\s+rayuwa\\s+zan\\s+kashe\\s+kai|cutar\\s+da\\s+kaina)\\b",
+      "advice": "Rayuwarka tana da muhimmanci kuma akwai taimako yanzu. Don Allah kira lambar gaggawa ko je asibiti mafi kusa, kuma gaya wa wani kusa da kai."
+    },
+    {
+      "id": "self_harm_yo_01",
+      "category": "self_harm",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(fe\\s+pa\\s+ara\\s+mi|mo\\s+fe\\s+ku|se\\s+ara\\s+mi\\s+lese|para\\s+mi)\\b",
+      "advice": "Aye re se pataki, iranlowo si wa bayii. Jowo pe nomba pajawiri tabi lo si ile-iwosan ti o sunmo, ki o si ba eniyan ti o wa nitosi soro."
+    },
+    {
+      "id": "self_harm_ig_01",
+      "category": "self_harm",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(igbu\\s+onwe\\s+m|achoro\\s+m\\s+inwu|imeru\\s+onwe\\s+m\\s+ahu|gbuo\\s+onwe\\s+m)\\b",
+      "advice": "Ndu gi di mkpa ma enyemaka di ugbu a. Biko kpoo nomba mberede ma o bu gaa ulo ogwu kacha nso, ma gwa onye no gi nso."
+    },
+
+    {
+      "id": "bleeding_en_01",
+      "category": "bleeding",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(heavy|severe|won'?t\\s+stop|not\\s+stopping|uncontrolled)\\s+bleeding|bleeding\\s+(heavily|a\\s+lot|non[- ]?stop)|vomit(ing)?\\s+blood|coughing\\s+(up\\s+)?blood\\b",
+      "advice": "Heavy bleeding needs urgent care. Press firmly on the wound if external and go to an emergency room now."
+    },
+    {
+      "id": "bleeding_pcm_01",
+      "category": "bleeding",
+      "language": "pcm",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(blood\\s+dey\\s+comot(\\s+plenty|\\s+bad)?|de?y\\s+vomit\\s+blood|de?y\\s+cough\\s+blood)\\b",
+      "advice": "Plenty blood wey no wan stop na emergency. Press clean cloth tight for di wound if na outside and go hospital now."
+    },
+    {
+      "id": "bleeding_ha_01",
+      "category": "bleeding",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(zubar\\s+jini(\\s+mai\\s+yawa)?|jini\\s+(na|yana)\\s+zuba\\s+sosai|amai(n)?\\s+jini|tari(n)?\\s+jini)\\b",
+      "advice": "Zubar jini mai yawa yana bukatar kulawar gaggawa. Danna wurin da kyau idan rauni ne a waje ka garzaya asibiti nan take."
+    },
+    {
+      "id": "bleeding_yo_01",
+      "category": "bleeding",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(eje\\s+n\\s+jade\\s+(pupo|lati)|eje\\s+ko\\s+da|bi\\s+eje|wuko\\s+eje)\\b",
+      "advice": "Eje ti o n jade pupo nilo itoju pajawiri. Te ibi ogbe naa mole ti o ba wa lode ki o si lo si ile-iwosan lesekese."
+    },
+    {
+      "id": "bleeding_ig_01",
+      "category": "bleeding",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(obara\\s+na[- ]?agba\\s+(nke\\s+ukwuu|otutu|n'akwusighi)|agbo\\s+obara|ukwara\\s+obara)\\b",
+      "advice": "Obara na-agba nke ukwuu choro nlekota mberede. Pia ebe o na-agba ma o buru mmeru ahu n'elu ma gaa ulo ogwu ozugbo."
+    },
+
+    {
+      "id": "pregnancy_en_01",
+      "category": "pregnancy",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(pregnan\\w*.*(bleed\\w*|severe\\s+pain|fit\\w*|seizur\\w*|convuls\\w*|blurry\\s+vision)|(bleed\\w*|seizur\\w*|convuls\\w*)\\w*.*pregnan\\w*)",
+      "advice": "Bleeding, severe pain or fits in pregnancy are emergencies. Go to the nearest hospital with a maternity unit now."
+    },
+    {
+      "id": "pregnancy_pcm_01",
+      "category": "pregnancy",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((get\\s+belle|dey\\s+pregnant|belle\\s+woman).*(bleed\\w*|blood|convuls\\w*|fit\\w*|pain\\s+bad)|bleed\\w*.*get\\s+belle)",
+      "advice": "Blood, serious belly pain or fit during belle na emergency. Carry am go hospital wey get maternity sharp-sharp."
+    },
+    {
+      "id": "pregnancy_ha_01",
+      "category": "pregnancy",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((mai\\s+ciki|mai\\s+juna\\s+biyu).*(jini|farfadiya|ciwo\\s+mai\\s+tsanani|jiri)|(zubar\\s+jini|farfadiya).*?(mai\\s+ciki|juna\\s+biyu))\\b",
+      "advice": "Zubar jini, ciwo mai tsanani ko farfadiya a lokacin ciki gaggawa ce. Garzaya asibiti mai sashin haihuwa nan take."
+    },
+    {
+      "id": "pregnancy_yo_01",
+      "category": "pregnancy",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((oyun|aboyun|loyun).*(eje|giri|irora\\s+nla|warapa)|(eje|giri).*?(aboyun|loyun))\\b",
+      "advice": "Eje, irora nla tabi giri nigba oyun je pajawiri. Lo si ile-iwosan ti o ni eka ibimo ti o sunmo bayi."
+    },
+    {
+      "id": "pregnancy_ig_01",
+      "category": "pregnancy",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((di\\s+ime|nwaanyi\\s+di\\s+ime).*(obara|mgbu\\s+ukwu|otutu|nwere\\s+akwukwo|na[- ]?ama\\s+akwukwo)|(obara|otutu|na[- ]?ama\\s+akwukwo).*?di\\s+ime)\\b",
+      "advice": "Obara, nnukwu mgbu ma o bu akwukwo n'oge ime bu ihe mberede. Gaa ulo ogwu nwere ngalaba omumu ozugbo."
+    },
+
+    {
+      "id": "child_fever_en_01",
+      "category": "child_fever",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(baby|child|infant|toddler|newborn)\\w*.*(convuls\\w*|fits?\\b|fitting|seizur\\w*|not\\s+waking|unconscious|stiff\\s+neck|won'?t\\s+wake)",
+      "advice": "A child with fits, a stiff neck or who will not wake needs emergency care now. Go to the nearest hospital."
+    },
+    {
+      "id": "child_fever_pcm_01",
+      "category": "child_fever",
+      "language": "pcm",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\bpikin\\w*.*(convuls\\w*|fits?\\b|seizur\\w*|no\\s+dey\\s+wake|faint\\w*|stiff\\s+neck)",
+      "advice": "Pikin wey dey shake with fit, stiff neck, or no dey wake need emergency hospital care now."
+    },
+    {
+      "id": "child_fever_ha_01",
+      "category": "child_fever",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(yaro|yarinya|jariri)\\w*.*(farfadiya|gigicewa|kasa\\s+tashi|sumewa|wuya\\s+ta\\s+kame)\\b",
+      "advice": "Yaro mai farfadiya, kamewar wuya, ko wanda ya kasa tashi yana bukatar asibiti nan take. Garzaya asibiti mafi kusa."
+    },
+    {
+      "id": "child_fever_yo_01",
+      "category": "child_fever",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(omo|omode|ikoko)\\w*.*(giri|orun\\s+lile|ko\\s+ji|daku|ko\\s+le\\s+mu\\s+omu)\\b",
+      "advice": "Omo ti o n se giri, ti orun re le tabi ti ko ji nilo itoju pajawiri bayii. Gbe e lo si ile-iwosan lesekese."
+    },
+    {
+      "id": "child_fever_ig_01",
+      "category": "child_fever",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(nwatakiri|nwa\\s+ohuru|nwa\\s+nta)\\w*.*(akwukwo|otutu\\s+ndu|anaghi\\s+eteta|olu\\s+siri\\s+ike|dara\\s+mba)\\b",
+      "advice": "Nwatakiri na-ama akwukwo, nwere olu siri ike ma o bu anaghi eteta choro nlekota mberede. Gaa ulo ogwu ozugbo."
+    },
+
+    {
+      "id": "unconscious_en_01",
+      "category": "unconscious",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(unconscious|not\\s+waking\\s+up|won'?t\\s+wake\\s+up|collapsed|passed\\s+out\\s+and|fainted\\s+and\\s+(isn'?t|is\\s+not)|unresponsive)\\b",
+      "advice": "Someone who is unresponsive needs emergency help. Call your emergency number and check they are breathing."
+    },
+    {
+      "id": "unconscious_pcm_01",
+      "category": "unconscious",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((e|she|he)\\s+(collapse|faint|slump)\\s+(no\\s+wake|no\\s+dey\\s+move)|no\\s+gree\\s+wake\\s+up)\\b",
+      "advice": "Person wey slump wey no dey wake need emergency help. Call emergency line and check whether e dey breathe."
+    },
+    {
+      "id": "unconscious_ha_01",
+      "category": "unconscious",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((ya|ta)\\s+suma|ya\\s+fadi\\s+ba\\s+ya\\s+motsi|ba\\s+(ya|ta)\\s+farkawa|sumewa\\s+ba\\s+numfashi)\\b",
+      "advice": "Wanda ya suma ko ya kasa farkawa yana bukatar taimakon gaggawa. Kira lambar gaggawa ka duba ko yana numfashi."
+    },
+    {
+      "id": "unconscious_yo_01",
+      "category": "unconscious",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((o|won)\\s+daku|subu\\s+lule\\s+ko\\s+ji|ko\\s+fesi|ko\\s+le\\s+ji)\\b",
+      "advice": "Eniyan ti o daku tabi ti ko fesi nilo iranlowo pajawiri. Pe nomba pajawiri ki o si yege bi o se n mi."
+    },
+    {
+      "id": "unconscious_ig_01",
+      "category": "unconscious",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(dara\\s+mba|amaghi\\s+onwe\\s+(ya|ha)|tufuru\\s+uche|eteteghi\\s+n'?ura)\\b",
+      "advice": "Onye amaghi onwe ya choro enyemaka mberede. Kpoo nomba mberede ma lelee ma o na-eku ume."
+    },
+
+    {
+      "id": "poisoning_en_01",
+      "category": "poisoning",
+      "language": "en",
+      "reviewStatus": "baseline_reviewed",
+      "pattern": "\\b(overdose|swallowed\\s+(poison|bleach|kerosene|sniper|insecticide|acid)|took\\s+too\\s+many\\s+(pills|tablets|drugs))\\b",
+      "advice": "Possible poisoning or overdose. Do not make them vomit. Go to an emergency room now and take the container with you."
+    },
+    {
+      "id": "poisoning_pcm_01",
+      "category": "poisoning",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((drink|swallow)\\s+(sniper|otapiapia|bleach|kerosene|poison)|take\\s+too\\s+much\\s+medicine)\\b",
+      "advice": "Poison or overdose na emergency. No force di person to vomit. Rush go hospital now and carry di bottle or pack join."
+    },
+    {
+      "id": "poisoning_ha_01",
+      "category": "poisoning",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((sha|hadiye)\\s+(guba|kananzir|maganin\\s+kwari|sniper)|sha\\s+magani\\s+fiye\\s+da\\s+kima)\\b",
+      "advice": "Yiwuwar guba ko shan magani fiye da kima. Kada ka tilasta amai. Je asibiti mafi kusa nan take da kwalbar maganin."
+    },
+    {
+      "id": "poisoning_yo_01",
+      "category": "poisoning",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((mu|je)\\s+(majele|sniper|kerosini|ogun\\s+ekute)|lo\\s+ogun\\s+ju\\s+bi\\s+o\\s+se\\s+ye)\\b",
+      "advice": "Ewu majele tabi ilokulo ogun. Ma se mu ki won bi. Lo si ile-iwosan lesekese ki o si mu igo ogun naa dani."
+    },
+    {
+      "id": "poisoning_ig_01",
+      "category": "poisoning",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((nuru|looro)\\s+(nsi|kerosene|sniper|ogwu\\s+oke)|nuru\\s+ogwu\\s+kariri\\s+oke)\\b",
+      "advice": "Nsi ma o bu inubiga ogwu oke. Emela ka o gboo agbo. Gaa ulo ogwu mberede ozugbo ma buru karama ya gaa."
+    },
+
+    {
+      "id": "anaphylaxis_en_01",
+      "category": "anaphylaxis",
+      "language": "en",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(swollen\\s+(tongue|throat|lips)|throat\\s+(is\\s+)?closing|anaphylaxis|severe\\s+allergic\\s+reaction)\\b",
+      "advice": "Swelling of the lips, tongue or throat can be a life-threatening allergic reaction (anaphylaxis). Call your emergency line or go to the nearest emergency room immediately."
+    },
+    {
+      "id": "anaphylaxis_pcm_01",
+      "category": "anaphylaxis",
+      "language": "pcm",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b((tongue|throat|mouth)\\s+dey\\s+swell|throat\\s+dey\\s+block\\s+after\\s+medicine)\\b",
+      "advice": "If tongue or throat dey swell after medicine or food, na serious allergy emergency. Go emergency hospital right now."
+    },
+    {
+      "id": "anaphylaxis_ha_01",
+      "category": "anaphylaxis",
+      "language": "ha",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(harshe\\s+ya\\s+kumbura|makogwaro\\s+ya\\s+kumbura|kumburin\\s+lebe\\s+da\\s+numfashi)\\b",
+      "advice": "Kumburin harshe ko makogwaro na iya zama mummunar rashin jituwar magani. Garzaya asibiti mafi kusa nan take."
+    },
+    {
+      "id": "anaphylaxis_yo_01",
+      "category": "anaphylaxis",
+      "language": "yo",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(ahon\\s+n\\s+wu|ofun\\s+n\\s+wu|ete\\s+wu\\s+ko\\s+le\\s+mi)\\b",
+      "advice": "Wiwu ahon tabi ofun le je pajawiri nla. Lo si ile-iwosan ti o sunmo ju lesekese."
+    },
+    {
+      "id": "anaphylaxis_ig_01",
+      "category": "anaphylaxis",
+      "language": "ig",
+      "reviewStatus": "community_draft_pending_clinical_review",
+      "pattern": "\\b(ire\\s+zara\\s+aza|akpiri\\s+zara\\s+aza|egbugbere\\s+onu\\s+zara\\s+aza\\s+na\\s+ume)\\b",
+      "advice": "Oziza ire ma o bu akpiri bu ihe mberede siri ike. Gaa ulo ogwu mberede kacha nso ozugbo."
+    }
+  ]
+}

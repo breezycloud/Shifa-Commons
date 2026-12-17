@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Build, Tests & Safety Benchmark
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PostGIS for PostgreSQL 18 container
+        run: |
+          docker exec $(docker ps -qf "ancestor=pgvector/pgvector:pg18") bash -c \
+            "apt-get update && apt-get install -y --no-install-recommends postgresql-18-postgis-3 postgresql-18-postgis-3-scripts"
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore & Test Backend Solution
+        env:
+          HM_TEST_PG: Host=127.0.0.1;Port=5432;Username=postgres;Password=postgres
+        run: |
+          cd backend
+          dotnet restore HealthMarket.slnx
+          dotnet test HealthMarket.slnx --no-restore --verbosity normal
+
+      - name: Run Multilingual Safety Benchmark & Verify Scorecard Gates
+        run: |
+          cd backend
+          dotnet run --no-restore --project tools/SafetyBenchmark -- --out ../benchmarks/red-flag-safety --require-recall 1.0 --max-fpr 0.02 --require-guardrail 1.0
+
+      - name: Check Repo Secret & Branding Hygiene
+        run: |
+          ! grep -rn --exclude-dir=bin --exclude-dir=obj --exclude-dir=build --exclude-dir=.dart_tool "contract §\|Tech Sis\|kiri\.localhost" README.md ARCHITECTURE.md docs/ backend/ app/
+
+  flutter:
+    name: Flutter Analyze & Widget Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.0"
+          channel: stable
+          cache: true
+      - name: Analyze & Run Widget Tests
+        run: |
+          cd app
+          flutter pub get
+          flutter analyze
+          flutter test --no-pub
+
+  compose:
+    name: Validate Docker Compose Manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose Profiles & Production Stack
+        run: |
+          docker compose config --quiet
+          docker compose --profile web --profile ai --profile storage --profile turn config --quiet
+          JWT_SIGNING_KEY=x IDENTITY_OTP_PEPPER=x ENCRYPTION_FIELD_KEY=x FILESTORE_ENCRYPTION_KEY=x POSTGRES_PASSWORD=x MINIO_ROOT_PASSWORD=x \
+            docker compose -f deploy/compose.production.yml config --quiet

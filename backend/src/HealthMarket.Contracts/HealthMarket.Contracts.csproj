@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integration events and cross-module interfaces. No references to any module. -->
+</Project>

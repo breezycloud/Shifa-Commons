@@ -1,0 +1,706 @@
+<title>Shifa Health Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: mobile-first app shell (floating tab bar + centre scan) → sidebar + two-column canvas at ≥1000px.
+   Brand: Shifa · Palette: Shifa Emerald & Warm Bronze (WCAG 2.2 AA). */
+:root{
+  --canvas:#F5F5F2; --surface:#FFFFFF; --ink:#131A17; --muted:#57635E; --line:#E3E7E4;
+  --primary:#0E7C66; --primary-soft:#D8F1EB; --primary-tile:#8AD5C4;
+  --accent:#B5531E; --accent-soft:#FCE6D6; --lilac:#4E5DC2; --lilac-soft:#E4E7FA;
+  --sun:#F7A531; --success:#168055; --warning:#9A6700; --danger:#C4252B; --danger-soft:#FEF0F0;
+  --on-ink:#FFFFFF; --shadow:0 18px 40px -18px rgba(19,26,23,.25);
+  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#0E1311; --surface:#171F1C; --ink:#F1F5F3; --muted:#9BA7A3; --line:#28322F;
+  --primary:#3AD0AE; --primary-soft:#143830; --primary-tile:#1C5246; --accent:#F0945E; --accent-soft:#4E2916; --lilac-soft:#272A45;
+  --success:#3CC48B; --warning:#F0B429; --danger:#FF7A7F; --danger-soft:#3A1B1D; --on-ink:#0E1311; --shadow:0 18px 40px -18px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --canvas:#0E1311; --surface:#171F1C; --ink:#F1F5F3; --muted:#9BA7A3; --line:#28322F;
+  --primary:#3AD0AE; --primary-soft:#143830; --primary-tile:#1C5246; --accent:#F0945E; --accent-soft:#4E2916; --lilac-soft:#272A45;
+  --success:#3CC48B; --warning:#F0B429; --danger:#FF7A7F; --danger-soft:#3A1B1D; --on-ink:#0E1311; --shadow:0 18px 40px -18px rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-ui);-webkit-font-smoothing:antialiased;font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+.app{min-height:100%;display:flex}
+.side{display:none}
+.main{flex:1;min-width:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 120px;max-width:560px;margin:0 auto}
+.view{display:flex;flex-direction:column;gap:20px;animation:in .28s ease}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* shared atoms from the sample */
+.round{width:52px;height:52px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none}
+.round svg{width:22px;height:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar h1{font-size:19px;font-weight:600;margin:0}
+.pill-cta{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-weight:600;font-size:16px;width:100%}
+.pill-cta svg{width:22px;height:22px}
+.pill-ghost{height:48px;border-radius:999px;background:var(--surface);font-weight:600;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card{background:var(--surface);border-radius:28px;padding:18px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:4px}
+.b-rx{background:var(--danger-soft);color:var(--danger)}
+.b-ok{background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success)}
+.b-teal{background:var(--primary-soft);color:var(--ink)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline}
+.sec-h h2{font-size:18px;margin:0;font-weight:600}
+.sec-h button{color:var(--muted);font-size:14px}
+
+/* home */
+.hello{display:flex;align-items:center;gap:12px}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2b2f38,#4a505c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.hello small{display:block;color:var(--muted);font-size:14px}
+.loc{display:flex;align-items:center;gap:6px;font-weight:600;font-size:16px}
+.loc svg{width:18px;height:18px}
+.bell{position:relative}
+.bell::after{content:"";position:absolute;top:13px;right:15px;width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 2px var(--surface)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero h2{margin:0;font-size:clamp(30px,8.4vw,40px);line-height:1.08;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.hero h2 span{display:block;font-weight:300;color:var(--muted)}
+.search-btn{width:68px;height:68px;border-radius:24px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;flex:none}
+.search-btn svg{width:28px;height:28px}
+.search{display:flex;align-items:center;gap:10px;height:56px;border-radius:999px;background:var(--surface);padding:0 8px 0 20px}
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);outline:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{display:flex;align-items:center;gap:12px;height:56px;border-radius:999px;background:var(--surface);padding:4px 16px 4px 4px;font-size:17px;text-align:left}
+.chip i{width:48px;height:48px;border-radius:50%;background:var(--canvas);display:grid;place-items:center;flex:none}
+.chip svg{width:22px;height:22px}
+.more-actions{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:-4px -16px 0;padding:4px 16px}
+.more-actions::-webkit-scrollbar{display:none}
+.mini{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:var(--surface);font-size:14px;font-weight:500}
+.mini i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.mini svg{width:16px;height:16px}
+
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.ptile{flex:none;width:min(78%,320px);scroll-snap-align:start;border-radius:32px;overflow:hidden;position:relative;text-align:left;background:var(--tile-soft)}
+.ptile .art{height:190px;background:linear-gradient(var(--tile) 0 62%,var(--tile-soft) 62%);display:grid;place-items:end center}
+.ptile .art svg{width:88%;height:auto;display:block}
+.ptile .fav{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);display:grid;place-items:center}
+.ptile .fav svg{width:22px;height:22px;stroke:#16181D}
+.ptile .body{padding:12px 20px 18px;color:#16181D}
+.ptile h3{margin:0 0 6px;font-size:20px;font-weight:500;color:#2E3540}
+.ptile .price{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.ptile .bag{width:64px;height:52px;border-radius:999px;background:var(--btn);display:grid;place-items:center}
+.ptile .bag svg{width:22px;height:22px;stroke:#fff}
+.ptile .meta{font-size:12px;color:#3E4652;margin-top:-2px}
+
+.order-card{display:flex;flex-direction:column;gap:14px}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.progress span{height:6px;border-radius:9px;background:var(--line)}
+.progress span.on{background:var(--primary)}
+.dose{display:flex;align-items:center;gap:14px}
+.dose .time{width:58px;height:58px;border-radius:20px;background:var(--lilac-soft);display:grid;place-items:center;font-weight:700;line-height:1;text-align:center;font-size:15px}
+.dose .time small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+.ph-list{display:flex;flex-direction:column;gap:2px}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}
+.ph .logo{width:44px;height:44px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;font-weight:700;flex:none}
+.ph b{display:block;font-weight:600}
+.ph small{color:var(--muted)}
+.ph .dist{margin-left:auto;text-align:right;font-weight:600;white-space:nowrap}
+
+/* product */
+.gallery{position:relative;margin:0 -16px;height:min(96vw,420px);overflow:hidden}
+.gallery .side-peek{position:absolute;top:6%;bottom:8%;width:22%;border-radius:32px;background:linear-gradient(var(--primary-tile) 0 55%,var(--primary-soft) 55%)}
+.gallery .l{left:-12%} .gallery .r{right:-12%}
+.gallery .main-img{position:absolute;inset:0 13%;border-radius:36px;background:linear-gradient(var(--tile) 0 50%,var(--tile-soft) 50%);box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden}
+.gallery .main-img svg{width:92%}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:9px;background:var(--line)}
+.dots i.on{width:20px;background:var(--ink)}
+.pname{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pname h2{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.pname .pack{font-size:34px;font-weight:300;color:var(--muted);white-space:nowrap}
+.desc{color:var(--muted);line-height:1.6;margin:0}
+.desc b{color:var(--ink);cursor:pointer}
+.buyrow{display:flex;align-items:center;justify-content:space-between}
+.bigprice{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.stepper{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:999px;padding:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.stepper button:last-child{background:var(--ink);color:var(--on-ink)}
+.stepper svg{width:18px;height:18px}
+.stepper b{min-width:14px;text-align:center;font-size:18px;font-weight:500}
+.offers{display:flex;flex-direction:column;gap:10px}
+.offer{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--canvas);text-align:left;width:100%;border:2px solid transparent}
+.offer.sel{border-color:var(--ink)}
+.offer b{display:block}
+.offer small{color:var(--muted)}
+.offer .p{margin-left:auto;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{background:var(--surface);border-radius:20px;padding:12px}
+.fact small{display:block;color:var(--muted);font-size:12px}
+.fact b{font-size:14px}
+.sticky-buy{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+
+/* scanner */
+.scanwrap{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:1/1.08;max-width:100%}
+.paper{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.015) 0 2px,transparent 2px 4px),#f6f6f4;color:#1b1d22;padding:8% 7%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.paper .rx-h{font-weight:700;letter-spacing:.04em;font-size:clamp(14px,4vw,20px)}
+.paper .hand{font-family:var(--f-hand);font-size:clamp(26px,7.6vw,40px);line-height:1.1;margin-top:6%}
+.paper .hand.big{font-size:clamp(34px,10vw,54px);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;margin-top:2%}
+.paper .meta{font-size:12px;color:#596070;margin-top:auto;align-self:stretch;display:flex;justify-content:space-between;font-family:var(--f-ui)}
+.sweep{position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(to bottom,rgba(69,201,193,0) 0%,rgba(69,201,193,.25) 90%,rgba(69,201,193,.9) 100%);border-bottom:2px solid var(--primary);animation:sweep 2.4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sweep{from{transform:translateY(-60%)}to{transform:translateY(100%)}}
+.corners{position:absolute;inset:0;pointer-events:none}
+.corners i{position:absolute;width:30%;height:30%;border:4px solid var(--primary)}
+.corners i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:34px}
+.corners i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:34px}
+.corners i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:34px}
+.corners i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:34px}
+.hl{position:absolute;border-radius:10px;border:2px solid var(--primary);background:rgba(69,201,193,.14);opacity:0;transition:opacity .4s}
+.scanning .hl{opacity:0}
+.done .hl{opacity:1}
+.scan-msg{text-align:center;color:var(--muted);line-height:1.5;margin:0 auto;max-width:34ch}
+.scan-ctrls{display:flex;align-items:center;justify-content:center;gap:32px}
+.ring{width:86px;height:86px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring b{width:68px;height:68px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:17px;font-weight:600}
+.found{display:flex;flex-direction:column;gap:10px}
+.found-item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:12px}
+.found-item .ic{width:44px;height:44px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;flex:none}
+.found-item small{display:block;color:var(--muted)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--primary-soft);border-radius:20px;padding:14px;font-size:14px;line-height:1.5}
+.note svg{width:20px;height:20px;flex:none;margin-top:1px}
+
+/* AI chat */
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:12px 16px;border-radius:22px;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--on-ink);border-bottom-right-radius:8px}
+.msg.ai{align-self:flex-start;background:var(--surface);border-bottom-left-radius:8px}
+.msg .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg .src span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--canvas);color:var(--muted)}
+.disclaim{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:0 8px}
+.sos{background:var(--danger-soft);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;align-self:stretch}
+.sos h4{margin:0;color:var(--danger);font-size:16px;display:flex;gap:8px;align-items:center}
+.sos .nums{display:flex;flex-wrap:wrap;gap:8px}
+.sos .nums span{background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;user-select:all}
+.composer{position:sticky;bottom:calc(104px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:var(--surface);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow)}
+.composer input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);outline:none;height:44px}
+.composer button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center}
+.composer svg{width:20px;height:20px}
+.suggest{display:flex;gap:8px;flex-wrap:wrap}
+.suggest button{background:var(--surface);border-radius:999px;padding:9px 14px;font-size:14px}
+
+/* tracking */
+.map{height:220px;border-radius:28px;overflow:hidden;position:relative;background:var(--primary-soft)}
+.map svg{width:100%;height:100%;display:block}
+.rider{position:absolute;left:52%;top:44%;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;box-shadow:0 0 0 8px color-mix(in srgb,var(--primary) 35%,transparent);animation:pulse 1.8s infinite}
+.rider svg{width:18px;height:18px}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--primary) 10%,transparent)}}
+.timeline{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding-bottom:16px;position:relative}
+.step::before{content:"";position:absolute;left:11px;top:22px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.step.done .dot{background:var(--primary);border-color:var(--primary)}
+.step.now .dot{border-color:var(--ink);background:var(--ink)}
+.step .dot svg{width:12px;height:12px;stroke:#fff}
+.step small{color:var(--muted)}
+.otp{display:flex;gap:6px}
+.otp span{width:40px;height:48px;border-radius:14px;background:var(--canvas);display:grid;place-items:center;font-weight:800;font-size:20px}
+
+/* consult / labs / refills */
+.seg{display:flex;background:var(--surface);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border-radius:999px;font-weight:600;color:var(--muted);font-size:14px}
+.seg button.on{background:var(--ink);color:var(--on-ink)}
+.doc{display:flex;flex-direction:column;gap:14px}
+.doc .top{display:flex;gap:14px;align-items:center}
+.doc .ph-av{width:60px;height:60px;border-radius:22px;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none;color:#16181D}
+.doc h3{margin:0;font-size:17px}
+.slots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.slots button{flex:none;padding:10px 14px;border-radius:16px;background:var(--canvas);font-weight:600;font-size:14px}
+.slots button.on{background:var(--ink);color:var(--on-ink)}
+.lab{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.lab h3{margin:0;font-size:17px}
+.lab .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.lab .tags span{font-size:12px;background:var(--canvas);padding:5px 10px;border-radius:999px;color:var(--muted)}
+.plan{background:var(--ink);color:var(--on-ink);border-radius:32px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.plan .muted{color:color-mix(in srgb,var(--on-ink) 65%,transparent)}
+.plan .big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.checks{display:flex;flex-direction:column;gap:10px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px}
+.check i{width:22px;height:22px;border-radius:50%;background:var(--primary);display:grid;place-items:center;flex:none}
+.check i svg{width:12px;height:12px;stroke:#16181D}
+.check.warn i{background:var(--warning)}
+.plan .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan .acts button{height:44px;border-radius:999px;background:color-mix(in srgb,var(--on-ink) 12%,transparent);font-weight:600;font-size:14px}
+.adh{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.adh i{aspect-ratio:1;border-radius:6px;background:var(--primary)}
+.adh i.miss{background:var(--line)}
+
+/* profile */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.li:last-child{border-bottom:0}
+.li i{width:40px;height:40px;border-radius:14px;background:var(--canvas);display:grid;place-items:center;flex:none}
+.li svg{width:20px;height:20px}
+.li span{flex:1}
+
+/* tab bar (sample) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));pointer-events:none}
+.tabbar nav{pointer-events:auto;max-width:540px;margin:0 auto;background:var(--surface);border-radius:32px 32px 28px 28px;height:84px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;box-shadow:0 -6px 30px -14px rgba(22,24,29,.18)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on svg{fill:currentColor}
+.scanbtn{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;margin:-34px auto 0;box-shadow:0 10px 24px -8px rgba(22,24,29,.5)}
+.scanbtn svg{width:30px;height:30px}
+
+/* sheet & toast */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.4);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--canvas);width:100%;max-width:560px;border-radius:32px 32px 0 0;padding:10px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow:auto;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 4px}
+.sum{display:flex;flex-direction:column;gap:8px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:800;font-size:20px;padding-top:8px;border-top:1px solid var(--line)}
+.paym{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.paym button{background:var(--surface);border-radius:18px;padding:12px 8px;font-size:13px;font-weight:600;border:2px solid transparent}
+.paym button.on{border-color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--on-ink);padding:12px 18px;border-radius:999px;font-weight:600;z-index:60;font-size:14px;max-width:90vw}
+
+.grid2{display:flex;flex-direction:column;gap:20px}
+.desk-only{display:none}
+.theme-tg{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:30;width:36px;height:36px;border-radius:50%;background:var(--surface);display:none;place-items:center}
+.theme-tg svg{width:18px;height:18px}
+
+/* desktop */
+@media (min-width:1000px){
+  .side{display:flex;flex-direction:column;gap:6px;width:260px;flex:none;padding:28px 20px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+  .brand{font-size:24px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin:0 8px 22px}
+  .brand i{width:34px;height:34px;border-radius:12px;background:var(--primary);display:grid;place-items:center}
+  .brand svg{width:20px;height:20px;stroke:#16181D}
+  .navi{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:999px;color:var(--muted);font-weight:500;text-align:left}
+  .navi svg{width:20px;height:20px}
+  .navi.on{background:var(--surface);color:var(--ink);font-weight:600}
+  .side .scan-side{margin-top:auto}
+  .tabbar{display:none}
+  .main{max-width:1180px;padding-block:28px 48px;padding-left:40px;padding-right:40px}
+  .grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+  .grid2>div{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .desk-only{display:flex}
+  .mob-only{display:none!important}
+  .carousel{margin:0;padding:0 0 6px}
+  .gallery{margin:0;height:460px}
+  .composer{bottom:24px}
+  .toast{bottom:32px}
+  .scrim{align-items:center}
+  .sheet{border-radius:32px;max-width:480px}
+  .theme-tg{display:grid}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="tabbar"><nav id="tabs"></nav></div>
+<button class="theme-tg" id="themeTg" aria-label="Toggle theme"></button>
+<div id="layer"></div>
+
+<script>
+const I = {
+  back:'<path d="M15 5l-7 7 7 7"/>', heart:'<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/>',
+  bell:'<path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 004 0"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', cam:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.5"/>',
+  bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M9.5 11.5h.01M14.5 11.5h.01"/>',
+  store:'<circle cx="12" cy="9" r="3"/><path d="M12 21s-6.5-5.4-6.5-11A6.5 6.5 0 0118.5 10c0 5.6-6.5 11-6.5 11z"/><path d="M5 21h14"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', home:'<path d="M4 10.5L12 4l8 6.5V20H4z"/>',
+  orders:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/>',
+  scan:'<path d="M4 9V7a3 3 0 013-3h2M15 4h2a3 3 0 013 3v2M20 15v2a3 3 0 01-3 3h-2M9 20H7a3 3 0 01-3-3v-2M4 12h16"/>',
+  ai:'<path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M8.3 15l1.9-6h.6l1.9 6M9 13h3M15 9v6"/>',
+  user:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/>',
+  minus:'<path d="M5 12h14"/>', plus:'<path d="M12 5v14M5 12h14"/>', more:'<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
+  gallery:'<rect x="4" y="4" width="13" height="13" rx="3"/><path d="M8 20h8a4 4 0 004-4V8"/><path d="M4 13l4-3 5 5"/>',
+  flashoff:'<path d="M13 3L6 13h5l-1 8 7-10h-5l1-8z"/><path d="M4 4l16 16"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  steth:'<path d="M6 3v6a5 5 0 0010 0V3"/><path d="M11 14v2a5 5 0 0010 0v-1"/><circle cx="21" cy="13" r="2"/>',
+  flask:'<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21.5h11.6a2 2 0 001.7-3L14 9V3"/><path d="M7 15h10"/>',
+  repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>', send:'<path d="M4 12l16-8-6 16-2-7-8-1z"/>',
+  bike:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9h-2M14 6h2l2 3"/>',
+  alert:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/>', family:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M13.5 20c0-2.3 1.5-4 3.5-4s3.5 1.7 3.5 4"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>', doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  pill:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>'
+};
+const ic = (n,extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra}>${I[n]}</svg>`;
+const naira = k => '₦' + Math.round(k).toLocaleString('en-NG');
+
+/* Illustrated product art in the sample's style: pastel bottle, citrus, capsules. */
+function art(c, label, mark='shifa'){
+  return `<svg viewBox="0 0 300 190" aria-hidden="true">
+    <ellipse cx="150" cy="182" rx="128" ry="7" fill="rgba(0,0,0,.08)"/>
+    <g><circle cx="78" cy="138" r="44" fill="#F49A2C"/><circle cx="78" cy="138" r="38" fill="#FBC15A"/>
+      <g stroke="#F7E3A6" stroke-width="2">${[0,45,90,135].map(a=>`<line x1="78" y1="138" x2="${78+36*Math.cos(a*Math.PI/180)}" y2="${138+36*Math.sin(a*Math.PI/180)}"/><line x1="78" y1="138" x2="${78-36*Math.cos(a*Math.PI/180)}" y2="${138-36*Math.sin(a*Math.PI/180)}"/>`).join('')}</g>
+      <circle cx="78" cy="138" r="4" fill="#fff"/></g>
+    <g><path d="M210 182c-10-30 6-70 44-74 4 36-16 70-44 74z" fill="#F5A623"/><circle cx="238" cy="132" r="42" fill="#F28C1E"/><circle cx="226" cy="120" r="10" fill="#F7B451" opacity=".6"/></g>
+    <rect x="118" y="38" width="64" height="16" rx="5" fill="${c.cap}"/>
+    <rect x="114" y="52" width="72" height="12" rx="4" fill="${c.cap}" opacity=".85"/>
+    <rect x="106" y="62" width="88" height="118" rx="18" fill="${c.body}"/>
+    <rect x="106" y="62" width="14" height="118" rx="7" fill="#fff" opacity=".18"/>
+    <circle cx="136" cy="112" r="22" fill="#fff" opacity=".35"/>
+    <text x="118" y="104" font-family="Helvetica,Arial" font-size="11" fill="#1d2a33">${label[0]}</text>
+    <text x="118" y="117" font-family="Helvetica,Arial" font-size="11" fill="#1d2a33">${label[1]}</text>
+    <text transform="translate(182 170) rotate(-90)" font-family="Helvetica,Arial" font-weight="700" font-size="26" fill="#1d2a33">${mark}.</text>
+    <g fill="#fff" stroke="#e6e6e6"><rect x="150" y="170" width="24" height="10" rx="5"/><rect x="160" y="160" width="22" height="10" rx="5" transform="rotate(-25 171 165)"/></g>
+  </svg>`;
+}
+const T = { teal:{tile:'#8AD5C4',soft:'#D8F1EB',btn:'#0E7C66',cap:'#18967D',body:'#2CB095'},
+            pink:{tile:'#F3BC98',soft:'#FCE6D6',btn:'#B5531E',cap:'#D06A34',body:'#E07D48'},
+            lilac:{tile:'#B7C0F2',soft:'#E4E7FA',btn:'#4E5DC2',cap:'#6675D6',body:'#7D8BE0'} };
+
+const products = [
+  {id:'calcium', name:'Calcium Core', label:['Calcium','Core'], pack:'60X', tone:'teal', price:850000, from:790000, n:6, rx:false,
+   desc:'Calcium with vitamin D3 and K2 for strong bones and teeth. Supports muscle and nerve function. Suitable for adults; take one capsule twice daily with meals.'},
+  {id:'women', name:'Women Multivitamin', label:['Women','Multivitamin'], pack:'30X', tone:'pink', price:1200000, from:1120000, n:4, rx:false,
+   desc:'Supports daily nutrition, boosts energy, strengthens immunity, improves hair, skin and nail health, and helps maintain overall wellness for women. Iron, folate, B-complex and zinc in one capsule.'},
+  {id:'amlo', name:'Amlodipine 5mg', label:['Amlodipine','5 mg'], pack:'28X', tone:'lilac', price:320000, from:280000, n:9, rx:true,
+   desc:'Prescription medicine for high blood pressure. Requires a valid prescription verified by a licensed pharmacist before dispatch.'}
+];
+const pharmacies = [
+  {n:'MedPlus Wuse II', a:'Aminu Kano Cres.', km:1.2, eta:'25 min', open:'Open 24h', p:1120000},
+  {n:'HealthPlus Jabi', a:'Jabi Lake Mall', km:3.4, eta:'35 min', open:'Open till 10pm', p:1160000},
+  {n:'Alpha Pharmacy', a:'Garki Area 11', km:4.8, eta:'45 min', open:'Open till 9pm', p:1200000}
+];
+
+const S = { view:'home', product:'women', qty:2, offer:0, pay:0, fav:{}, chat:[], seg:0, slot:1, scan:0, tracked:false };
+try{ const v=localStorage.getItem('kora.view'); if(v) S.view=v; }catch(e){}
+
+const NAV = [
+  ['home','Home','home'],['orders','Orders','orders'],['consult','Consult','steth'],['labs','Lab tests','flask'],
+  ['refills','Refill plans','repeat'],['ai','AI Chat','ai'],['profile','Profile','user']
+];
+
+function go(v, extra={}){ Object.assign(S, extra); S.view=v; try{localStorage.setItem('kora.view', v==='product'||v==='scan'?'home':v)}catch(e){}
+  render(); window.scrollTo({top:0}); if(v==='scan') startScan(); }
+
+function toast(t){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),2200); }
+
+/* -------- views -------- */
+const V = {};
+
+V.home = () => `
+<div class="view">
+  <div class="topbar">
+    <div class="hello"><div class="avatar">AB</div>
+      <div><small>Amina Bello</small><div class="loc">${ic('pin')} Wuse II, Abuja</div></div></div>
+    <button class="round bell" aria-label="Notifications" onclick="toast('3 new: order on the way, refill due Thu, results ready')">${ic('bell')}</button>
+  </div>
+  <div class="grid2">
+   <div>
+    <div class="hero"><h2><span>Find Your</span>Medicines Fast</h2>
+      <button class="search-btn mob-only" aria-label="Search" onclick="document.getElementById('q').focus()">${ic('search')}</button></div>
+    <label class="search" for="q">${ic('search','width="20" height="20" style="color:var(--muted)"')}
+      <input id="q" placeholder="Search paracetamol, Amlodipine, Vitamin C…" onkeydown="if(event.key==='Enter'){toast('Showing in-stock results within 7 km');}">
+      <span class="badge b-teal">Near me</span></label>
+    <div class="chips">
+      <button class="chip" onclick="go('scan')"><i>${ic('cam')}</i>Upload</button>
+      <button class="chip" onclick="go('product',{product:'women'})"><i>${ic('bag')}</i>Order</button>
+      <button class="chip" onclick="document.getElementById('nearby').scrollIntoView({behavior:'smooth'})"><i>${ic('store')}</i>Pharmacy</button>
+      <button class="chip" onclick="go('refills')"><i>${ic('clock')}</i>Reminder</button>
+    </div>
+    <div class="more-actions">
+      <button class="mini" onclick="go('consult')"><i style="background:var(--lilac-soft)">${ic('steth')}</i>See a doctor</button>
+      <button class="mini" onclick="go('labs')"><i style="background:var(--accent-soft)">${ic('flask')}</i>Home lab test</button>
+      <button class="mini" onclick="go('ai')"><i style="background:var(--primary-soft)">${ic('ai')}</i>Ask AI</button>
+      <button class="mini" onclick="go('refills')"><i style="background:var(--canvas)">${ic('repeat')}</i>Refill plans</button>
+    </div>
+    <div class="carousel">${products.map(p=>{const t=T[p.tone];return `
+      <div class="ptile" style="--tile:${t.tile};--tile-soft:${t.soft};--btn:${t.btn}">
+        <button style="display:block;width:100%;text-align:left" onclick="go('product',{product:'${p.id}',qty:1})" aria-label="${p.name}">
+          <div class="art">${art(t,p.label)}</div></button>
+        <button class="fav" onclick="S.fav['${p.id}']=!S.fav['${p.id}'];render()" aria-label="Favourite">${ic('heart', S.fav[p.id]?'fill="#E5484D" stroke="#E5484D"':'')}</button>
+        <div class="body"><h3>${p.name}</h3>
+          <div class="row between"><div><div class="price num">${naira(p.price/100)}</div><div class="meta">${p.rx?'Rx required · ':''}${p.n} pharmacies near you</div></div>
+          <button class="bag" aria-label="Add to cart" onclick="S.product='${p.id}';S.qty=1;checkout()">${ic('bag')}</button></div></div>
+      </div>`}).join('')}</div>
+   </div>
+   <div>
+    <div class="card order-card">
+      <div class="row between"><span class="eyebrow">Active order · #KH-20481</span><span class="badge b-ok">On the way</span></div>
+      <div class="row between"><div><b style="font-size:18px">Arriving in 12 min</b><div class="muted" style="font-size:14px">MedPlus Wuse II → Home</div></div>
+        <button class="pill-ghost" style="background:var(--canvas)" onclick="go('orders')">Track</button></div>
+      <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+    </div>
+    <div class="card dose">
+      <div class="time num">2:00<small>PM</small></div>
+      <div style="flex:1"><b>Amlodipine 5mg</b><div class="muted" style="font-size:14px">1 tablet · after lunch</div></div>
+      <button class="round" style="background:var(--ink);color:var(--on-ink);width:46px;height:46px" aria-label="Mark taken" onclick="toast('Dose logged · 12-day streak')">${ic('check')}</button>
+    </div>
+    <div class="card" id="nearby">
+      <div class="sec-h"><h2>Pharmacies near you</h2><button onclick="toast('Map view')">Map</button></div>
+      <div class="ph-list">${pharmacies.map(p=>`<div class="ph"><div class="logo">${p.n[0]}</div><div><b>${p.n}</b><small>${p.a} · ${p.open}</small></div><div class="dist num">${p.km} km<br><small>${p.eta}</small></div></div>`).join('')}</div>
+    </div>
+   </div>
+  </div>
+</div>`;
+
+V.product = () => {
+  const p = products.find(x=>x.id===S.product), t=T[p.tone];
+  const offers = pharmacies.map((ph,i)=>({...ph, p: p.from + i*(p.price-p.from)/2}));
+  const unit = offers[S.offer].p;
+  return `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Shifa</h1>
+    <button class="round" aria-label="Favourite" onclick="S.fav['${p.id}']=!S.fav['${p.id}'];render()">${ic('heart', S.fav[p.id]?'fill="#E5484D" stroke="#E5484D"':'')}</button></div>
+  <div class="grid2">
+   <div>
+    <div class="gallery" style="--tile:${t.tile};--tile-soft:${t.soft}">
+      <div class="side-peek l"></div><div class="side-peek r"></div>
+      <div class="main-img">${art(t,p.label)}</div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+   </div>
+   <div>
+    <div class="pname"><h2>${p.name.replace(' ','<br>')}</h2><div class="pack">${p.pack}</div></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${p.rx?'<span class="badge b-rx">℞ Prescription required</span>':''}<span class="badge b-ok">${ic('shield','width="12" height="12"')} NAFDAC A7-1048</span></div>
+    <p class="desc" id="desc">${p.desc.slice(0,150)}…<b onclick="this.parentNode.textContent=${JSON.stringify(p.desc).replace(/"/g,'&quot;')}">more</b></p>
+    <div class="buyrow"><div class="bigprice num">${naira(unit*S.qty/100)}</div>
+      <div class="stepper"><button aria-label="Less" onclick="S.qty=Math.max(1,S.qty-1);render()">${ic('minus')}</button><b class="num">${S.qty}</b><button aria-label="More" onclick="S.qty++;render()">${ic('plus')}</button></div></div>
+    <div class="card offers">
+      <div class="sec-h"><h2 style="font-size:16px">Available at ${p.n} pharmacies</h2><span class="muted" style="font-size:13px">from ${naira(p.from/100)}</span></div>
+      ${offers.map((o,i)=>`<button class="offer ${S.offer===i?'sel':''}" onclick="S.offer=${i};render()"><div><b>${o.n}</b><small>${o.km} km · ${o.eta} · ${o.open}</small></div><span class="p num">${naira(o.p/100)}</span></button>`).join('')}
+    </div>
+    <div class="facts"><div class="fact"><small>Delivery</small><b>${offers[S.offer].eta}</b></div><div class="fact"><small>Generic</small><b>${p.rx?'Available':'—'}</b></div><div class="fact"><small>Refill plan</small><b>Eligible</b></div></div>
+    <div class="sticky-buy"><button class="pill-cta" onclick="checkout()">${ic('bag')} ${p.rx?'Upload Rx & Buy':'Buy Now'}</button></div>
+   </div>
+  </div>
+</div>`;
+};
+
+V.scan = () => `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="stopScan();go('home')" aria-label="Back">${ic('back')}</button><h1>Shifa</h1><button class="round" aria-label="More" onclick="toast('Tips: flat surface, good light, whole page in frame')">${ic('more')}</button></div>
+  <div class="grid2"><div>
+  <div class="scanwrap ${S.scan>=100?'done':'scanning'}" style="margin-top:8px">
+    <div class="paper">
+      <div class="rx-h">PRESCRIPTION:</div>
+      <div class="hand">Patient's concern:<br>&nbsp;&nbsp;Hypertension</div>
+      <div class="hand" style="margin-top:4%">Rx:</div>
+      <div class="hand big">Amlodipine 5mg</div>
+      <div class="hand">1 tab daily × 30/7</div>
+      <div class="meta"><span>Dr. K. Musa · MDCN 48213</span><span>Garki Hospital · 28/10/26</span></div>
+    </div>
+    <div class="hl" style="left:16%;right:16%;top:57%;height:14%"></div>
+    <div class="hl" style="left:22%;right:22%;top:72%;height:10%"></div>
+    ${S.scan<100?'<div class="sweep"></div>':''}
+    <div class="corners"><i></i><i></i><i></i><i></i></div>
+  </div></div><div>
+  ${S.scan<100?`
+    <p class="scan-msg">Please wait a few seconds. We are reading your prescription…</p>
+    <div class="scan-ctrls">
+      <button class="round" aria-label="Choose from gallery">${ic('gallery')}</button>
+      <div class="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="40" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="43" cy="43" r="40" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${2*Math.PI*40}" stroke-dashoffset="${2*Math.PI*40*(1-S.scan/100)}"/></svg><b class="num" id="pct">${S.scan}%</b></div>
+      <button class="round" aria-label="Flash off">${ic('flashoff')}</button>
+    </div>`:`
+    <div class="found">
+      <span class="eyebrow">We found on your prescription</span>
+      <div class="found-item"><div class="ic">${ic('pill')}</div><div style="flex:1"><b>Amlodipine 5mg</b><small>1 tablet daily · 30 days · Rx-only</small></div><span class="num" style="font-weight:700">${naira(2800)}</span></div>
+      <div class="found-item"><div class="ic" style="background:var(--lilac-soft)">${ic('doc')}</div><div style="flex:1"><b>Valid until 27 Jan 2027</b><small>Dr. K. Musa · MDCN 48213 · 2 refills</small></div></div>
+    </div>
+    <div class="note">${ic('shield')}<div>A licensed pharmacist reviews every prescription before anything is dispensed. Our scanner only reads the text; it never recommends medicines.</div></div>
+    <button class="pill-cta" onclick="toast('Sent to MedPlus Wuse II · usually reviewed in 8 min');go('orders')">Send for pharmacist review</button>
+    <button class="pill-ghost" style="justify-content:center" onclick="S.scan=0;go('scan')">Retake</button>`}
+  </div></div>
+</div>`;
+
+V.ai = () => `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Shifa Assistant</h1><button class="round" aria-label="Talk to a doctor" onclick="go('consult')">${ic('steth')}</button></div>
+  <p class="disclaim">General health information from clinician-approved sources. Not a diagnosis and never a prescription. In an emergency call <b class="num">112</b>.</p>
+  <div class="chat" id="chat">
+    <div class="msg ai">Hi Amina 👋 I can explain medicines, side effects and symptoms, and help you decide when to see a doctor. What's on your mind?</div>
+    ${S.chat.map(m=>m.html).join('')}
+  </div>
+  ${S.chat.length===0?`<div class="suggest">
+    ${['Can I take Amlodipine with ibuprofen?','Malaria vs typhoid symptoms','I have chest pain and sweating'].map(s=>`<button onclick="ask(${JSON.stringify(s).replace(/"/g,'&quot;')})">${s}</button>`).join('')}</div>`:''}
+  <form class="composer" onsubmit="event.preventDefault();ask(this.m.value);this.m.value=''">
+    <input id="m" name="m" placeholder="Ask about a medicine or symptom" autocomplete="off"><button aria-label="Send">${ic('send')}</button></form>
+</div>`;
+
+function ask(q){
+  if(!q.trim()) return;
+  S.chat.push({html:`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`});
+  const red = /chest pain|can't breathe|cannot breathe|unconscious|seizure|convuls|suicid|bleeding heavily|stroke/i.test(q);
+  let a;
+  if(red) a = `<div class="sos"><h4>${ic('alert','width="20" height="20"')} This could be an emergency</h4>
+    <div style="line-height:1.5">Chest pain with sweating can be a heart attack. Stop what you're doing, sit down, and get help now. Don't wait for an online consult.</div>
+    <div class="nums"><span>112</span><span>National Hospital · 09 461 2500</span></div>
+    <button class="pill-cta" style="background:var(--danger);color:#fff">Show nearest emergency room</button></div>`;
+  else if(/ibuprofen|amlodipine/i.test(q)) a = `<div class="msg ai">Occasional ibuprofen is usually OK with amlodipine, but regular use can raise blood pressure and reduce how well it works. Paracetamol is generally preferred for pain if you have hypertension. Check with your pharmacist, especially if you also have kidney problems.
+      <div class="src"><span>Source: Shifa Formulary §4.2</span><span>NAFDAC leaflet</span></div>
+      <button class="pill-ghost" style="margin-top:10px;background:var(--canvas)" onclick="go('consult')">${ic('steth','width="18" height="18"')} Ask a pharmacist</button></div>`;
+  else a = `<div class="msg ai">Malaria and typhoid share fever, headache and weakness, so symptoms alone can't tell them apart. Malaria often comes with chills and sweating in cycles; typhoid tends to build slowly with stomach pain. A blood test confirms it. You can book a home <b>Malaria + Typhoid</b> test today.
+      <div class="src"><span>Source: FMoH malaria guideline</span><span>WHO typhoid fact sheet</span></div>
+      <button class="pill-ghost" style="margin-top:10px;background:var(--canvas)" onclick="go('labs')">${ic('flask','width="18" height="18"')} Book home test · ${naira(9500)}</button></div>`;
+  S.chat.push({html:a}); render(); setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),50);
+}
+
+V.orders = () => `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Order #KH-20481</h1><button class="round" aria-label="Help" onclick="toast('Support chat opened')">${ic('more')}</button></div>
+  <div class="grid2"><div>
+  <div class="map"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="220" fill="var(--primary-soft)"/>
+    <g stroke="var(--surface)" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 160 L160 120 L260 150 L410 90"/><path d="M120 -10 L160 120 L140 230"/><path d="M260 150 L300 -10"/></g>
+    <g stroke="var(--surface)" stroke-width="6" fill="none" opacity=".7"><path d="M0 60 L400 40"/><path d="M60 0 L40 220"/><path d="M340 0 L360 220"/></g>
+    <path d="M80 140 L160 120 L210 135" stroke="var(--ink)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <path d="M210 135 L260 150 L330 118" stroke="var(--primary)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="140" r="9" fill="var(--ink)"/><circle cx="330" cy="118" r="11" fill="var(--danger)"/><circle cx="330" cy="118" r="4" fill="#fff"/>
+    <text x="60" y="170" font-size="11" fill="var(--muted)" font-family="Helvetica">MedPlus Wuse II</text><text x="296" y="100" font-size="11" fill="var(--muted)" font-family="Helvetica">Home · Plot 14</text>
+  </svg><div class="rider">${ic('bike')}</div></div>
+  <div class="card row between">
+    <div class="row"><div class="avatar" style="width:48px;height:48px;font-size:15px">IY</div><div><b>Ibrahim Y.</b><div class="muted" style="font-size:13px">Rider · ★ 4.9 · Bajaj · ABJ 482 KY</div></div></div>
+    <span class="num" style="font-weight:700;user-select:all">0803 555 0142</span></div>
+  </div><div>
+  <div class="card"><div class="row between" style="margin-bottom:14px"><b>Delivery code</b><span class="muted" style="font-size:13px">Share only at your door</span></div>
+    <div class="otp num">${'4729'.split('').map(d=>`<span>${d}</span>`).join('')}</div></div>
+  <div class="card timeline">
+    ${[['Order placed','11:02'],['Payment confirmed · ₦24,800','11:02'],['Pharmacist approved Rx','11:09'],['Packed & handed to rider','11:21'],['On the way · 12 min','now'],['Delivered','']].map((s,i)=>`
+      <div class="step ${i<4?'done':i===4?'now':''}"><span class="dot">${i<4?ic('check'):''}</span><div><b style="font-weight:${i===4?700:500}">${s[0]}</b></div><small class="num">${s[1]}</small></div>`).join('')}
+  </div>
+  <div class="card"><div class="sec-h" style="margin-bottom:6px"><h2 style="font-size:16px">Past orders</h2></div>
+    <div class="ph-list">${[['Paracetamol 500mg ×2, ORS','12 Oct','₦3,450'],['Women Multivitamin 30X','28 Sep','₦12,000']].map(o=>`<div class="ph"><div class="logo">${ic('bag','width="20" height="20"')}</div><div><b>${o[0]}</b><small>${o[1]} · Delivered</small></div><div class="dist num">${o[2]}<br><button style="color:var(--primary);font-size:13px;font-weight:700" onclick="toast('Added to cart')">Reorder</button></div></div>`).join('')}</div></div>
+  </div></div>
+</div>`;
+
+const SLOTS=['Today 3:30 PM','Today 5:00 PM','Tue 9:00 AM','Tue 11:30 AM','Wed 2:00 PM'];
+V.consult = () => {
+  const docs=[['Dr. Halima Sule','General Practitioner','Garki Hospital','MDCN 48213','₦8,000','HS','#B7C0F2'],['Dr. Chinedu Okafor','Cardiologist','Nizamiye Hospital','MDCN 37719','₦15,000','CO','#8AD5C4'],['Dr. Aisha Danjuma','Paediatrician','Cedarcrest, Apo','MDCN 51102','₦10,000','AD','#F3BC98']];
+  const slots=SLOTS;
+  return `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>See a doctor</h1><button class="round" aria-label="Search">${ic('search')}</button></div>
+  <div class="seg">${['Chat','Video','In-person'].map((s,i)=>`<button class="${S.seg===i?'on':''}" onclick="S.seg=${i};render()">${s}</button>`).join('')}</div>
+  <div class="grid2"><div>
+  ${docs.map((d,k)=>`<div class="card doc"><div class="top"><div class="ph-av" style="background:${d[6]}">${d[5]}</div>
+     <div style="flex:1"><h3>${d[0]}</h3><div class="muted" style="font-size:14px">${d[1]} · ${d[2]}</div>
+     <span class="badge b-ok" style="margin-top:6px">${ic('shield','width="12" height="12"')} ${d[3]} verified</span></div><b class="num">${d[4]}</b></div>
+     ${k===0?`<div class="slots">${slots.map((s,i)=>`<button class="num ${S.slot===i?'on':''}" onclick="S.slot=${i};render()">${s}</button>`).join('')}</div>
+     <button class="pill-cta" onclick="toast('Booked ${['chat','video','in-person'][S.seg]} with Dr. Sule · '+SLOTS[S.slot])">Book ${['chat','video call','visit'][S.seg]} · ${d[4]}</button>`:''}
+  </div>`).join('')}
+  </div><div>
+  <div class="note">${ic('ai')}<div>Coming from the AI assistant? Your chat summary is attached to the booking only if you allow it.</div></div>
+  <div class="card"><div class="sec-h"><h2 style="font-size:16px">After your consult</h2></div>
+   <div class="checks" style="margin-top:12px">${['E-prescription goes straight to your chosen pharmacy','Lab requests are pre-filled for home collection','Follow-up reminder added to your calendar'].map(t=>`<div class="check"><i>${ic('check')}</i>${t}</div>`).join('')}</div></div>
+  </div></div>
+</div>`;
+};
+
+V.labs = () => {
+  const tests=[['Malaria + Typhoid','Blood · 24h results',950000,['Home collection','No fasting']],['Full Body Check','42 tests · 48h results',4500000,['Home collection','Fasting 8–10h']],['HbA1c (Diabetes)','Blood · 24h results',1200000,['Home collection','No fasting']],['Lipid Profile','Blood · 24h results',1050000,['Fasting 10–12h']]];
+  return `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Lab tests</h1><button class="round" aria-label="Search">${ic('search')}</button></div>
+  <div class="grid2"><div>
+  <div class="card" style="background:var(--accent-soft)"><span class="eyebrow" style="color:var(--ink)">Home sample collection</span>
+    <h2 style="margin:6px 0 4px;font-size:24px">A phlebotomist comes to you</h2><div style="font-size:14px">Wuse, Maitama, Garki, Jabi, Gwarinpa, Asokoro, Lugbe · 7am–6pm</div></div>
+  ${tests.map(t=>`<div class="card lab"><div><h3>${t[0]}</h3><div class="muted" style="font-size:14px">${t[1]}</div></div><b class="num" style="font-size:18px">${naira(t[2]/100)}</b>
+    <div class="tags">${t[3].map(x=>`<span>${x}</span>`).join('')}<span>Synlab Abuja · MLSCN</span></div>
+    <button class="pill-ghost" style="grid-column:1/-1;justify-content:center;background:var(--canvas)" onclick="toast('Home collection booked · tomorrow 8–10am')">Book home collection</button></div>`).join('')}
+  </div><div>
+  <div class="card"><div class="sec-h"><h2 style="font-size:16px">Your results</h2><span class="badge b-ok">New</span></div>
+    <div class="ph-list" style="margin-top:6px">
+      <div class="ph"><div class="logo" style="background:var(--lilac-soft)">${ic('doc','width="20" height="20"')}</div><div><b>Lipid Profile</b><small>LDL 3.9 mmol/L · slightly high</small></div><button class="dist" style="color:var(--primary)" onclick="go('consult')">Discuss</button></div>
+      <div class="ph"><div class="logo">${ic('doc','width="20" height="20"')}</div><div><b>Malaria parasite</b><small>Negative · 02 Oct</small></div><span class="dist muted">View</span></div>
+    </div></div>
+  </div></div>
+</div>`;
+};
+
+V.refills = () => `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Refill plans</h1><button class="round" aria-label="New plan" onclick="toast('Pick a medicine to start a plan')">${ic('plus')}</button></div>
+  <div class="grid2"><div>
+  <div class="plan">
+    <div class="row between"><span class="muted">Amlodipine 5mg · 28 tabs</span><span class="badge" style="background:var(--primary);color:#16181D">Active</span></div>
+    <div><div class="muted" style="font-size:14px">Next refill · Thu 6 Nov</div><div class="big num">${naira(3200)}</div><div class="muted" style="font-size:14px">Card •• 4421 · MedPlus Wuse II · delivered by 2pm</div></div>
+    <div class="checks">
+      <div class="check"><i>${ic('check')}</i>Prescription valid until 27 Jan 2027 · 2 refills left</div>
+      <div class="check"><i>${ic('check')}</i>In stock at MedPlus Wuse II</div>
+      <div class="check warn"><i>${ic('alert')}</i>Price rose ₦400 since last month</div>
+    </div>
+    <div class="acts"><button onclick="toast('Refill skipped · next on 4 Dec')">Skip</button><button onclick="toast('Plan paused')">Pause</button><button onclick="toast('Change pharmacy or date')">Edit</button></div>
+  </div>
+  <div class="note">${ic('ai')}<div><b>AI refill coordination:</b> based on 1 tablet a day and your dose log, you'll run out on <b>Sat 8 Nov</b>. We'll charge on Thu 6 Nov only after the checks above pass, and ask you first if anything changes.</div></div>
+  </div><div>
+  <div class="card"><div class="sec-h"><h2 style="font-size:16px">Last 14 days</h2><span class="muted num" style="font-size:13px">13/14 doses</span></div>
+    <div class="adh" style="margin-top:12px">${Array.from({length:14},(_,i)=>`<i class="${i===5?'miss':''}"></i>`).join('')}</div></div>
+  <div class="card"><div class="sec-h"><h2 style="font-size:16px">Today's doses</h2></div>
+    <div class="ph-list" style="margin-top:6px">
+      ${[['8:00 AM','Women Multivitamin','Taken'],['2:00 PM','Amlodipine 5mg','Due'],['9:00 PM','Calcium Core','Later']].map(d=>`<div class="ph"><div class="logo num" style="background:var(--lilac-soft);font-size:12px;width:56px">${d[0]}</div><div><b>${d[1]}</b><small>1 capsule</small></div><span class="dist badge ${d[2]==='Taken'?'b-ok':'b-teal'}">${d[2]}</span></div>`).join('')}</div></div>
+  </div></div>
+</div>`;
+
+V.profile = () => `
+<div class="view">
+  <div class="topbar"><button class="round" onclick="go('home')" aria-label="Back">${ic('back')}</button><h1>Profile</h1><button class="round" aria-label="Theme" onclick="flipTheme()">${ic('sun')}</button></div>
+  <div class="card row"><div class="avatar">AB</div><div style="flex:1"><b style="font-size:18px">Amina Bello</b><div class="muted" style="font-size:14px">+234 803 000 0000 · Wuse II, Abuja</div></div></div>
+  <div class="grid2"><div>
+  <div class="card list">${[['family','Family & dependants','3 people'],['shield','Allergies & conditions','Penicillin · Hypertension'],['doc','Health records','12 files'],['card','Payment methods','Card •• 4421, Wallet ₦2,500'],['pin','Addresses','Home, Office']].map(r=>`<button class="li" onclick="toast('${r[1]}')"><i>${ic(r[0])}</i><span>${r[1]}<br><small class="muted">${r[2]}</small></span>${ic('back','width="18" height="18" style="transform:rotate(180deg);color:var(--muted)"')}</button>`).join('')}</div>
+  </div><div>
+  <div class="card list">${[['lock','Privacy & consents','NDPA 2023 · download or delete my data'],['bell','Notifications','Push, SMS, WhatsApp'],['ai','Language','English · Hausa · Yoruba · Igbo · Pidgin']].map(r=>`<button class="li" onclick="toast('${r[1]}')"><i>${ic(r[0])}</i><span>${r[1]}<br><small class="muted">${r[2]}</small></span>${ic('back','width="18" height="18" style="transform:rotate(180deg);color:var(--muted)"')}</button>`).join('')}</div>
+  </div></div>
+</div>`;
+
+/* checkout sheet */
+function checkout(){
+  const p=products.find(x=>x.id===S.product);
+  const unit=(p.from + S.offer*(p.price-p.from)/2)/100, sub=unit*S.qty, del=1200, svc=Math.round(sub*0.015);
+  const L=document.getElementById('layer');
+  const draw=()=>{ L.innerHTML=`<div class="scrim" onclick="if(event.target===this)this.remove()"><div class="sheet" role="dialog" aria-label="Checkout">
+    <div class="grab"></div>
+    <div class="row between"><b style="font-size:20px">Checkout</b><span class="muted">${pharmacies[S.offer].n}</span></div>
+    ${p.rx?`<div class="note" style="background:var(--danger-soft)">${ic('alert')}<div>Prescription-only. Upload or pick a verified prescription. Payment is held until a pharmacist approves it.</div></div>`:''}
+    <div class="card row"><i class="round" style="width:44px;height:44px;background:var(--canvas)">${ic('pin')}</i><div style="flex:1"><b>Home</b><div class="muted" style="font-size:13px">Plot 14, Adetokunbo Ademola Cres · near Sheraton</div></div></div>
+    <div class="card sum num">
+      <div><span>${p.name} × ${S.qty}</span><span>${naira(sub)}</span></div>
+      <div><span class="muted">Delivery · ${pharmacies[S.offer].eta}</span><span>${naira(del)}</span></div>
+      <div><span class="muted">Service fee</span><span>${naira(svc)}</span></div>
+      <div class="tot"><span>Total</span><span>${naira(sub+del+svc)}</span></div></div>
+    <div class="paym">${['Card •• 4421','Bank transfer','USSD *737#'].map((m,i)=>`<button class="${S.pay===i?'on':''}" data-pay="${i}">${m}</button>`).join('')}</div>
+    <label class="row" style="font-size:14px"><input type="checkbox" id="refillOpt"> Make this a monthly refill plan</label>
+    <button class="pill-cta" id="payBtn">${ic('lock')} Pay ${naira(sub+del+svc)}</button>
+    <div class="disclaim">Payments by Paystack. Shifa is a marketplace; licensed pharmacies dispense all medicines.</div>
+  </div></div>`;
+    L.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{S.pay=+b.dataset.pay;draw()});
+    L.querySelector('#payBtn').onclick=()=>{L.innerHTML='';toast(p.rx?'Payment held · awaiting pharmacist':'Paid · order #KH-20482 placed');go(p.rx?'scan':'orders')};
+  };
+  draw();
+}
+
+/* scanner progress */
+let scanT=null;
+function startScan(){ stopScan(); S.scan=0; render(); scanT=setInterval(()=>{ S.scan=Math.min(100,S.scan+5); if(S.scan>=100){stopScan(); render();} else { const el=document.getElementById('pct'); if(el){el.textContent=S.scan+'%'; const c=el.previousElementSibling.lastElementChild; c.setAttribute('stroke-dashoffset',2*Math.PI*40*(1-S.scan/100));} } },140); }
+function stopScan(){ if(scanT){clearInterval(scanT);scanT=null;} }
+
+/* shell */
+function renderShell(){
+  const shifaMark = `<svg viewBox="0 0 100 100" fill="none" style="width:22px;height:22px"><path d="M 25.5 38 H 24 A 12 12 0 0 0 24 62 H 44.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round"/><path d="M 55.5 38 H 76 A 12 12 0 0 1 76 62 H 74.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round"/><path d="M 62 25.5 A 12 12 0 0 0 38 25.5 V 35 C 38 46.5 62 53.5 62 65 V 74.5 A 12 12 0 0 1 38 74.5" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><circle cx="77" cy="21" r="6" fill="#F0945E"/></svg>`;
+  document.getElementById('side').innerHTML = `<div class="brand"><i style="background:#0E7C66">${shifaMark}</i>Shifa</div>
+    ${NAV.map(n=>`<button class="navi ${S.view===n[0]||(n[0]==='home'&&S.view==='product')?'on':''}" onclick="go('${n[0]}')">${ic(n[2])}${n[1]}</button>`).join('')}
+    <button class="pill-cta scan-side" onclick="go('scan')">${ic('scan')} Scan prescription</button>`;
+  const tab=(v,label,icon)=>`<button class="tab ${S.view===v?'on':''}" onclick="go('${v}')">${ic(icon)}${label}</button>`;
+  document.getElementById('tabs').innerHTML = tab('home','Home','home')+tab('orders','Orders','orders')+
+    `<button class="scanbtn" aria-label="Scan prescription" onclick="go('scan')">${ic('scan')}</button>`+tab('ai','AI Chat','ai')+tab('profile','Profile','user');
+  document.querySelector('.tabbar').hidden = (S.view==='product'||S.view==='scan');
+}
+function render(){ document.getElementById('main').innerHTML = V[S.view](); renderShell(); }
+function flipTheme(){ const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark?'light':'dark'; }
+document.getElementById('themeTg').innerHTML = ic('sun'); document.getElementById('themeTg').onclick = flipTheme;
+render(); if(S.view==='scan') startScan();
+</script>

@@ -1,0 +1,133 @@
+# Shifa Commons — Production / Clinic Server Deployment Stack
+# Usage:
+#   ./scripts/generate-secrets.sh
+#   docker compose -f deploy/compose.production.yml up -d
+# Optional profiles:
+#   --profile ai       # Local Ollama open-weight LLM (e.g. llama3.2:3b)
+#   --profile storage  # Self-hosted S3-compatible MinIO object store
+#   --profile turn     # Self-hosted coturn TURN relay for WebRTC across restrictive NATs
+
+name: shifa-commons-prod
+
+services:
+  db:
+    build:
+      context: ../backend
+      dockerfile: docker/postgres.Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (run ./scripts/generate-secrets.sh)}
+      POSTGRES_DB: ${POSTGRES_DB:-shifa_commons}
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-shifa_commons}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: docker/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Main: Host=db;Port=5432;Database=${POSTGRES_DB:-shifa_commons};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      Database__MigrateOnStartup: "true"
+      Database__SampleData: "false"
+      Deployment__Mode: ${DEPLOYMENT_MODE:-commons}
+      Deployment__Name: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Deployment__RegionName: ${DEPLOYMENT_REGION_NAME:-Abuja, FCT}
+      Deployment__TimeZone: ${DEPLOYMENT_TIMEZONE:-Africa/Lagos}
+      Deployment__CurrencyCode: ${DEPLOYMENT_CURRENCY_CODE:-NGN}
+      Deployment__CurrencySymbol: ${DEPLOYMENT_CURRENCY_SYMBOL:-₦}
+      Deployment__DemoMode: "false"
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?JWT_SIGNING_KEY is required}
+      Identity__OtpPepper: ${IDENTITY_OTP_PEPPER:?IDENTITY_OTP_PEPPER is required}
+      Identity__BrandName: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Encryption__FieldKey: ${ENCRYPTION_FIELD_KEY:?ENCRYPTION_FIELD_KEY is required}
+      FileStore__Provider: ${FILESTORE_PROVIDER:-local}
+      FileStore__RootPath: /var/lib/shifa-commons/files
+      FileStore__AllowLocalInProduction: ${FILESTORE_ALLOW_LOCAL_IN_PRODUCTION:-true}
+      FileStore__EncryptionKey: ${FILESTORE_ENCRYPTION_KEY:?FILESTORE_ENCRYPTION_KEY is required}
+      FileStore__S3BucketName: ${FILESTORE_S3_BUCKET:-}
+      FileStore__S3Region: ${FILESTORE_S3_REGION:-us-east-1}
+      FileStore__S3ServiceUrl: ${FILESTORE_S3_SERVICE_URL:-}
+      FileStore__S3ForcePathStyle: ${FILESTORE_S3_FORCE_PATH_STYLE:-false}
+      FileStore__S3AccessKey: ${FILESTORE_S3_ACCESS_KEY:-}
+      FileStore__S3SecretKey: ${FILESTORE_S3_SECRET_KEY:-}
+      Payments__Gateway: ${PAYMENTS_GATEWAY:-program}
+      Payments__CallbackUrl: ${PAYMENTS_CALLBACK_URL:-}
+      Payments__PlaceholderEmailDomain: ${PAYMENTS_PLACEHOLDER_EMAIL_DOMAIN:-}
+      Notifications__SmsProvider: ${NOTIFICATIONS_SMS_PROVIDER:-webhook}
+      Notifications__WebhookUrl: ${NOTIFICATIONS_SMS_WEBHOOK_URL:-}
+      Notifications__WebhookSecret: ${NOTIFICATIONS_SMS_WEBHOOK_SECRET:-}
+      Notifications__PushProvider: ${NOTIFICATIONS_PUSH_PROVIDER:-none}
+      Notifications__BrandName: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Orders__ServiceFeeBps: ${ORDERS_SERVICE_FEE_BPS:-0}
+      Orders__ServiceFeeCapKobo: ${ORDERS_SERVICE_FEE_CAP_KOBO:-0}
+      Assistant__Provider: ${ASSISTANT_PROVIDER:-extractive}
+      Assistant__OpenAiBaseUrl: ${ASSISTANT_OPENAI_BASE_URL:-http://ollama:11434/v1}
+      Assistant__OpenAiModel: ${ASSISTANT_OPENAI_MODEL:-llama3.2:3b}
+      Assistant__OpenAiApiKey: ${ASSISTANT_OPENAI_API_KEY:-}
+      Assistant__AllowInsecureLocalBaseUrl: ${ASSISTANT_ALLOW_INSECURE_LOCAL_BASE_URL:-true}
+      Assistant__AnthropicApiKey: ${ASSISTANT_ANTHROPIC_API_KEY:-}
+      Consultations__VideoProvider: ${CONSULTATIONS_VIDEO_PROVIDER:-builtin}
+      Consultations__TurnUrls: ${CONSULTATIONS_TURN_URLS:-}
+      Consultations__TurnSecret: ${CONSULTATIONS_TURN_SECRET:-}
+      Cors__Origins__0: ${CORS_ORIGIN_0:-http://localhost:8080}
+    volumes:
+      - files_data:/var/lib/shifa-commons/files
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/live HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3 && head -n 1 <&3 | grep -q 200'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+
+  minio:
+    image: minio/minio:latest
+    profiles: ["storage"]
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-shifa}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required with storage profile}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+  coturn:
+    image: coturn/coturn:latest
+    profiles: ["turn"]
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - "--use-auth-secret"
+      - "--static-auth-secret=${CONSULTATIONS_TURN_SECRET:-change-me}"
+      - "--realm=${TURN_REALM:-turn.shifa-commons.org}"
+      - "--no-tlsv1"
+      - "--no-tlsv1_1"
+
+volumes:
+  pg_data:
+  files_data:
+  ollama_data:
+  minio_data:

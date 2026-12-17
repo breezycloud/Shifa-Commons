@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 112" fill="none">
+  <!-- Shifa Horizontal Lockup (Dark Mode) -->
+  <g transform="translate(8 6)">
+    <path d="M 25.5 38 H 24 A 12 12 0 0 0 24 62 H 44.5" stroke="#3AD0AE" stroke-opacity="0.72" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 55.5 38 H 76 A 12 12 0 0 1 76 62 H 74.5" stroke="#3AD0AE" stroke-opacity="0.72" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 62 25.5 A 12 12 0 0 0 38 25.5 V 35 C 38 46.5 62 53.5 62 65 V 74.5 A 12 12 0 0 1 38 74.5" stroke="#3AD0AE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="77" cy="21" r="6" fill="#F0945E"/>
+  </g>
+  <text x="122" y="76" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6" fill="#F1F5F3">Shifa</text>
+</svg>

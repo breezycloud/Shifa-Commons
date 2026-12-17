@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Shifa Mark (Light Mode): Woven Emerald S + Soft Mint Capsule + Warm Bronze Dot -->
+  <path d="M 25.5 38 H 24 A 12 12 0 0 0 24 62 H 44.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 55.5 38 H 76 A 12 12 0 0 1 76 62 H 74.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 25.5 A 12 12 0 0 0 38 25.5 V 35 C 38 46.5 62 53.5 62 65 V 74.5 A 12 12 0 0 1 38 74.5" stroke="#0E7C66" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="77" cy="21" r="6" fill="#B5531E"/>
+</svg>

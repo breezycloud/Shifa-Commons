@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><UserSecretsId>healthmarket-api</UserSecretsId></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="Npgsql.OpenTelemetry" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
+    <PackageReference Include="MessagePack" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HealthMarket.BuildingBlocks\HealthMarket.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\HealthMarket.Migrations\HealthMarket.Migrations.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Identity\HealthMarket.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Catalogue\HealthMarket.Modules.Catalogue.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Pharmacy\HealthMarket.Modules.Pharmacy.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Orders\HealthMarket.Modules.Orders.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Payments\HealthMarket.Modules.Payments.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Prescriptions\HealthMarket.Modules.Prescriptions.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Delivery\HealthMarket.Modules.Delivery.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Refills\HealthMarket.Modules.Refills.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Assistant\HealthMarket.Modules.Assistant.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Consultations\HealthMarket.Modules.Consultations.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Labs\HealthMarket.Modules.Labs.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Notifications\HealthMarket.Modules.Notifications.csproj" />
+    <ProjectReference Include="..\Modules\HealthMarket.Modules.Admin\HealthMarket.Modules.Admin.csproj" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="HealthMarket.IntegrationTests" /></ItemGroup>
+</Project>

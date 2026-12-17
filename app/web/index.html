@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Shifa Commons — Open-source, self-hostable Digital Public Infrastructure for essential medicines, teleconsultations, and multilingual health guidance.">
+  <meta name="theme-color" content="#0E7C66">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Shifa Commons">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Shifa Commons</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #F5F5F2; }
+    #shifa-splash {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: #F5F5F2; color: #131A17;
+      font: 700 24px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.02em; transition: opacity 180ms ease; z-index: 9999;
+    }
+    #shifa-splash .wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    #shifa-splash .tile {
+      width: 72px; height: 72px; border-radius: 22px; background: #0E7C66;
+      display: grid; place-items: center; box-shadow: 0 14px 32px -14px rgba(14, 124, 102, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, #shifa-splash { background: #0E1311; color: #F1F5F3; }
+    }
+  </style>
+</head>
+<body>
+  <div id="shifa-splash" aria-label="Loading Shifa Commons">
+    <div class="wrap">
+      <div class="tile">
+        <svg viewBox="0 0 100 100" width="52" height="52" fill="none" aria-hidden="true">
+          <path d="M 25.5 38 H 24 A 12 12 0 0 0 24 62 H 44.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 55.5 38 H 76 A 12 12 0 0 1 76 62 H 74.5" stroke="#8AD5C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 62 25.5 A 12 12 0 0 0 38 25.5 V 35 C 38 46.5 62 53.5 62 65 V 74.5 A 12 12 0 0 1 38 74.5" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="77" cy="21" r="6" fill="#F0945E"/>
+        </svg>
+      </div>
+      <span>Shifa Commons</span>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('shifa-splash');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 200);
+    });
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

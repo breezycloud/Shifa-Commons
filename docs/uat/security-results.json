@@ -1,0 +1,206 @@
+[
+ {
+  "area": "headers",
+  "check": "X-Content-Type-Options: nosniff on API responses",
+  "pass": true,
+  "detail": "{'connection': 'close', 'content-type': 'application/problem+json', 'date': 'Mon, 09 Nov 2026 15:51:55 GMT', 'server': 'Kestrel', 'transfer-encoding': 'chunked', 'www-authenticate': 'Bearer', 'x-content-type-options': 'nosniff', 'x-frame-op"
+ },
+ {
+  "area": "headers",
+  "check": "no Server / X-Powered-By version banner",
+  "pass": true,
+  "detail": "Kestrel"
+ },
+ {
+  "area": "cors",
+  "check": "an unknown origin is not allowed by CORS",
+  "pass": true,
+  "detail": "{'Connection': 'close', 'Date': 'Mon, 09 Nov 2026 15:51:55 GMT', 'Server': 'Kestrel', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geoloca"
+ },
+ {
+  "area": "cors",
+  "check": "no wildcard Access-Control-Allow-Origin",
+  "pass": true,
+  "detail": "{'Connection': 'close', 'Content-Type': 'application/problem+json', 'Date': 'Mon, 09 Nov 2026 15:51:55 GMT', 'Server': 'Kestrel', 'Cache-Control': 'no-cache,no-store', 'Expires': '-1', 'Pragma': 'no-cache', 'Transfer-Encoding': 'chunked'}"
+ },
+ {
+  "area": "methods",
+  "check": "TRACE is not served",
+  "pass": true,
+  "detail": "405"
+ },
+ {
+  "area": "jwt",
+  "check": "alg=none token is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "area": "jwt",
+  "check": "a token whose claims were edited is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "area": "jwt",
+  "check": "a token signed with a guessed key is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "area": "jwt",
+  "check": "an expired token is refused even if the signature were right (exp is checked)",
+  "pass": true,
+  "detail": "1794240415"
+ },
+ {
+  "area": "jwt",
+  "check": "access tokens are short-lived (15 minutes or less)",
+  "pass": true,
+  "detail": "900"
+ },
+ {
+  "area": "jwt",
+  "check": "the token carries no phone number or name (no personal data in a bearer token)",
+  "pass": true,
+  "detail": "['aud', 'iss', 'exp', 'iat', 'nbf', 'sub', 'role']"
+ },
+ {
+  "area": "jwt",
+  "check": "replaying a used refresh token revokes the whole session (theft detection)",
+  "pass": true,
+  "detail": "(401, 401)"
+ },
+ {
+  "area": "otp",
+  "check": "after repeated wrong codes the right code no longer works (no brute force)",
+  "pass": true,
+  "detail": "([400, 400, 400, 400, 400, 400, 400], 400)"
+ },
+ {
+  "area": "otp",
+  "check": "a malformed phone number is a 400, not an error",
+  "pass": true,
+  "detail": "400"
+ },
+ {
+  "area": "sweep",
+  "check": "OpenAPI document available for the sweep (development only)",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "area": "sweep",
+  "check": "no route outside the public list answers without a token (238 operations)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "area": "sweep",
+  "check": "a customer is refused on every admin, partner and rider route",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "area": "sweep",
+  "check": "nothing answers 500 to empty or random input",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "area": "idor",
+  "check": "another customer cannot delete my dependant",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "area": "idor",
+  "check": "another customer cannot delete my address",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "area": "mass-assign",
+  "check": "extra fields in a profile update (roles, id) are ignored",
+  "pass": true,
+  "detail": "['customer']"
+ },
+ {
+  "area": "mass-assign",
+  "check": "...and do not grant admin",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "area": "idempotency",
+  "check": "another customer reusing my idempotency key does not get my order back",
+  "pass": true,
+  "detail": "(201, 201)"
+ },
+ {
+  "area": "upload",
+  "check": "a Windows program renamed to .pdf is refused (content is checked, not the name)",
+  "pass": true,
+  "detail": "400"
+ },
+ {
+  "area": "upload",
+  "check": "an SVG with script is refused",
+  "pass": true,
+  "detail": "400"
+ },
+ {
+  "area": "upload",
+  "check": "a 12 MB upload is refused (413/400 or the server closes the connection)",
+  "pass": true,
+  "detail": "connection closed by the server"
+ },
+ {
+  "area": "upload",
+  "check": "a 6 MB JSON body to an ordinary endpoint is refused",
+  "pass": true,
+  "detail": "400"
+ },
+ {
+  "area": "injection",
+  "check": "SQL, template and path probes in query strings never cause a 500 or leak internals",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "area": "errors",
+  "check": "malformed JSON is a 400 with no stack trace",
+  "pass": true,
+  "detail": "(400, b'{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"The request could not be read.\",\"status\":400,\"trac')"
+ },
+ {
+  "area": "webhook",
+  "check": "an unsigned webhook is refused",
+  "pass": true,
+  "detail": "401"
+ },
+ {
+  "area": "webhook",
+  "check": "a webhook signed with the wrong key is refused",
+  "pass": true,
+  "detail": "401"
+ },
+ {
+  "area": "webhook",
+  "check": "an unsigned Flutterwave webhook is never accepted (404 when it is not set up, 401 when it is)",
+  "pass": true,
+  "detail": "404"
+ },
+ {
+  "area": "webhook",
+  "check": "a Flutterwave webhook with a wrong secret hash is never accepted",
+  "pass": true,
+  "detail": "404"
+ },
+ {
+  "area": "webhook",
+  "check": "the provider switch needs a signed-in admin",
+  "pass": true,
+  "detail": "401"
+ }
+]

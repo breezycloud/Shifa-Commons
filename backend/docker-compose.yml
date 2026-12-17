@@ -1,0 +1,32 @@
+# Local development stack. Secrets here are throwaway dev values; never reuse them.
+services:
+  db:
+    image: shifa-db:latest
+    build: { context: ., dockerfile: docker/postgres.Dockerfile }
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: healthmarket_dev
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  api:
+    image: shifa-api:latest
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Main: Host=db;Port=5432;Database=healthmarket_dev;Username=postgres;Password=postgres
+      Identity__BrandName: Shifa
+      Notifications__BrandName: Shifa
+    ports: ["5180:8080"]
+    # Development uses the fake payment gateway, logged SMS, no push, local encrypted files, and the assistant off.
+    volumes: [files:/app/.data]
+
+volumes:
+  pgdata:
+  files:

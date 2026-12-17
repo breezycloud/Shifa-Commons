@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HealthMarket.Api/HealthMarket.Api.csproj" />
+    <Project Path="src/HealthMarket.BuildingBlocks/HealthMarket.BuildingBlocks.csproj" />
+    <Project Path="src/HealthMarket.Contracts/HealthMarket.Contracts.csproj" />
+    <Project Path="src/HealthMarket.Migrations/HealthMarket.Migrations.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/HealthMarket.Modules.Admin/HealthMarket.Modules.Admin.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Assistant/HealthMarket.Modules.Assistant.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Catalogue/HealthMarket.Modules.Catalogue.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Consultations/HealthMarket.Modules.Consultations.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Delivery/HealthMarket.Modules.Delivery.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Identity/HealthMarket.Modules.Identity.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Labs/HealthMarket.Modules.Labs.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Notifications/HealthMarket.Modules.Notifications.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Orders/HealthMarket.Modules.Orders.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Payments/HealthMarket.Modules.Payments.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Pharmacy/HealthMarket.Modules.Pharmacy.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Prescriptions/HealthMarket.Modules.Prescriptions.csproj" />
+    <Project Path="src/Modules/HealthMarket.Modules.Refills/HealthMarket.Modules.Refills.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HealthMarket.ArchitectureTests/HealthMarket.ArchitectureTests.csproj" />
+    <Project Path="tests/HealthMarket.IntegrationTests/HealthMarket.IntegrationTests.csproj" />
+    <Project Path="tests/HealthMarket.UnitTests/HealthMarket.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SafetyBenchmark/SafetyBenchmark.csproj" />
+  </Folder>
+</Solution>

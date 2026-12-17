@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\HealthMarket.BuildingBlocks\HealthMarket.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\HealthMarket.Contracts\HealthMarket.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HealthMarket.UnitTests" />
+    <InternalsVisibleTo Include="HealthMarket.IntegrationTests" />
+  </ItemGroup>
+</Project>

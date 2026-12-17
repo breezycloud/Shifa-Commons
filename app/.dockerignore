@@ -1,0 +1,19 @@
+# Keep Docker build context lean for app/docker/web.Dockerfile (only web build outputs + nginx config)
+*
+!docker/
+!docker/**
+!build/
+!build/web/
+!build/web/**
+!build/web_partner/
+!build/web_partner/**
+!build/web_doctor/
+!build/web_doctor/**
+!build/web_lab/
+!build/web_lab/**
+!build/web_rider/
+!build/web_rider/**
+!build/web_admin/
+!build/web_admin/**
+!build/uat/
+!build/uat/**

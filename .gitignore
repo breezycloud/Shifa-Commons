@@ -1,0 +1,48 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.user
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/.secrets/
+**/google-services.json
+**/GoogleService-Info.plist
+app/firebase.android.*.json
+!app/firebase.android.example.json
+**/key.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+
+# .NET build & runtime artifacts
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+backend/src/**/.data/
+backend/appsettings.*.local.json
+
+# Flutter / Dart build & tooling artifacts
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/coverage/
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/ephemeral/
+
+# Local media / private artifacts
+brag-output/
+/*.pdf

@@ -1,0 +1,176 @@
+# Shifa Commons — Self-Hostable Digital Public Infrastructure Stack
+# Default profile runs PostgreSQL 18 (PostGIS + pgvector) + Shifa Commons API in sovereign Commons mode.
+# Optional profiles:
+#   --profile web      # Serve prebuilt Flutter web apps (run ./app/tool/build_web_all.sh first)
+#   --profile ai       # Local Ollama open-weight LLM server
+#   --profile storage  # Local S3-compatible MinIO object storage
+#   --profile turn     # Local coturn WebRTC TURN relay
+name: shifa-commons
+
+services:
+  db:
+    image: shifa-commons-db:latest
+    build:
+      context: ./backend
+      dockerfile: docker/postgres.Dockerfile
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shifa_commons
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shifa_commons"]
+      interval: 3s
+      retries: 20
+
+  api:
+    image: shifa-commons-api:latest
+    build:
+      context: ./backend
+      dockerfile: docker/api.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Main: Host=db;Port=5432;Database=shifa_commons;Username=postgres;Password=postgres
+      Deployment__Mode: ${DEPLOYMENT_MODE:-commons}
+      Deployment__Name: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Deployment__DemoMode: "true"
+      Identity__BrandName: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Notifications__BrandName: ${DEPLOYMENT_NAME:-Shifa Commons}
+      Notifications__SmsProvider: ${NOTIFICATIONS_SMS_PROVIDER:-log}
+      Notifications__WebhookUrl: ${NOTIFICATIONS_SMS_WEBHOOK_URL:-}
+      Notifications__WebhookSecret: ${NOTIFICATIONS_SMS_WEBHOOK_SECRET:-}
+      Payments__Gateway: ${PAYMENTS_GATEWAY:-program}
+      Orders__ServiceFeeBps: ${ORDERS_SERVICE_FEE_BPS:-0}
+      Orders__ServiceFeeCapKobo: ${ORDERS_SERVICE_FEE_CAP_KOBO:-0}
+      Assistant__Provider: ${ASSISTANT_PROVIDER:-extractive}
+      Assistant__OpenAiBaseUrl: ${ASSISTANT_OPENAI_BASE_URL:-http://ollama:11434/v1}
+      Assistant__OpenAiModel: ${ASSISTANT_OPENAI_MODEL:-llama3.2:3b}
+      Assistant__AllowInsecureLocalBaseUrl: "true"
+      Consultations__VideoProvider: ${CONSULTATIONS_VIDEO_PROVIDER:-builtin}
+      Cors__Origins__0: http://localhost:3000
+      Cors__Origins__1: http://localhost:5173
+      Cors__Origins__2: http://localhost:8080
+      Cors__Origins__3: http://localhost:8081
+      Cors__Origins__4: http://localhost:8082
+      Cors__Origins__5: http://localhost:8083
+      Cors__Origins__6: http://localhost:8084
+      Cors__Origins__7: http://localhost:8085
+    ports: ["5180:8080"]
+    volumes: [files:/app/.data]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/live HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3 && head -n 1 <&3 | grep -q 200'"]
+      interval: 10s
+      timeout: 3s
+      start_period: 15s
+      retries: 5
+
+  web-patient:
+    image: shifa-commons-web-patient:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web
+        APP_TITLE: Shifa Commons
+    depends_on: [api]
+    ports: ["8080:8080"]
+
+  web-pharmacy:
+    image: shifa-commons-web-pharmacy:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web_partner
+        APP_TITLE: Shifa Commons Pharmacy
+    depends_on: [api]
+    ports: ["8081:8080"]
+
+  web-doctor:
+    image: shifa-commons-web-doctor:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web_doctor
+        APP_TITLE: Shifa Commons Doctor
+    depends_on: [api]
+    ports: ["8082:8080"]
+
+  web-lab:
+    image: shifa-commons-web-lab:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web_lab
+        APP_TITLE: Shifa Commons Lab
+    depends_on: [api]
+    ports: ["8083:8080"]
+
+  web-rider:
+    image: shifa-commons-web-rider:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web_rider
+        APP_TITLE: Shifa Commons Rider
+    depends_on: [api]
+    ports: ["8084:8080"]
+
+  web-admin:
+    image: shifa-commons-web-admin:latest
+    profiles: ["web"]
+    build:
+      context: ./app
+      dockerfile: docker/web.Dockerfile
+      args:
+        FLAVOUR_DIR: build/web_admin
+        APP_TITLE: Shifa Commons Operations
+    depends_on: [api]
+    ports: ["8085:8080"]
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: [ollama_data:/root/.ollama]
+
+  minio:
+    image: minio/minio:latest
+    profiles: ["storage"]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-shifa}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-shifa_dev_minio_pass}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes: [minio_data:/data]
+
+  coturn:
+    image: coturn/coturn:latest
+    profiles: ["turn"]
+    command:
+      - "--use-auth-secret"
+      - "--static-auth-secret=${CONSULTATIONS_TURN_SECRET:-shifa_dev_turn_secret}"
+      - "--realm=turn.localhost"
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+
+volumes:
+  pgdata:
+  files:
+  ollama_data:
+  minio_data:
